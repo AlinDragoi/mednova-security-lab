@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedNova Systems | GPO & Windows Telemetry Report</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d2e;--panel2:#14253a;--line:#29415d;--text:#eaf2fb;--muted:#a9bbcf;--accent:#69c8e8;--green:#64d5b0;--amber:#f3c477}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#091525,#070d17 55%);color:var(--text);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:42px 28px 72px}
+header{padding:34px 38px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,#142c46,#0e1b2c 65%,#102d32);box-shadow:0 20px 55px #0005}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:12px 0 8px;letter-spacing:-.03em}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:0 0 8px;color:#f4f8fc}
+p{margin:8px 0;color:var(--muted)}strong{color:var(--text)}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{display:inline-block;border:1px solid #42627c;border-radius:999px;padding:5px 11px;color:#d9e8f7;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric{font-size:30px;font-weight:750;color:var(--green);line-height:1.1}.label{font-size:12px;color:var(--muted);margin-top:7px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #24384e;vertical-align:top}
+th{background:#172a40;color:#dcedfb;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}code{color:#8fddf2;background:#0a1726;padding:2px 5px;border-radius:5px}
+.callout{border-left:3px solid var(--accent);background:#102239;padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0;color:#dbe8f5}
+.warning{border-left-color:var(--amber);background:#2a2419}
+.ok{border-left-color:var(--green);background:#102922}
+ul{color:var(--muted);padding-left:22px}li{margin:5px 0}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:20px 0}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.arrow{color:var(--accent);font-size:24px;text-align:center}
+.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:12px 14px;color:var(--muted);font-size:13px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:45px;padding-top:18px;border-top:1px solid var(--line);color:#8299b2;font-size:12px}
+@media(max-width:850px){.cards{grid-template-columns:1fr}.evidence{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+@media print{body{background:#fff;color:#111}.card,table,figure,header,.node{break-inside:avoid}p,figcaption,li{color:#333}header{background:#eef4f8;color:#111}.pill{color:#222;border-color:#aaa}.metric{color:#167c63}h2{color:#111;border-color:#bbb}.card,table,figure,.node{background:#fff;border-color:#bbb}th{background:#e8eef3;color:#111}code{background:#f1f3f5;color:#111}.callout{background:#f1f6fa;color:#111}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">MedNova Systems · Technical Implementation Report</div>
+<h1>Group Policy & Windows Telemetry</h1>
+<p>Chapter 02 — GPO-driven audit configuration, Windows event generation, and centralized SIEM collection</p>
+<div class="meta"><span class="pill">Chapter 02</span><span class="pill">Domain: mednova.test</span><span class="pill">Report date: 27 December 2026</span><span class="pill">Complementary to Splunk Ingestion Report</span></div>
+</header>
+
+<section class="cards">
+<div class="card"><div class="metric">3</div><div class="label">Telemetry-focused Group Policy Objects</div></div>
+<div class="card"><div class="metric">3</div><div class="label">Windows systems covered: CLIENT, DC, File Server</div></div>
+<div class="card"><div class="metric">2</div><div class="label">Windows telemetry indexes: windows and sysmon</div></div>
+</section>
+
+<h2>1. Executive Summary</h2>
+<p>This report documents how MedNova uses Group Policy to enable Windows auditing and PowerShell telemetry on its domain workstation, Domain Controller, and File Server. The resulting Windows events are collected centrally by Splunk Enterprise on MN-FS01.</p>
+<p>The focus is the operational relationship between policy configuration, event generation, collection, and searchability. This report complements the <a href="./MedNova-Splunk-Ingestion-Report.html">Splunk Enterprise Ingestion Report</a>, which covers all eight Chapter 02 telemetry source families.</p>
+
+<h2>2. Systems and Policy Scope</h2>
+<table>
+<thead><tr><th>System</th><th>Role</th><th>Telemetry policy</th><th>Collection path</th></tr></thead>
+<tbody>
+<tr><td>MN-CLIENT01</td><td>Windows 11 Enterprise domain workstation</td><td><code>GPO-MedNova-Windows-Telemetry</code></td><td>Universal Forwarder → TCP 9997</td></tr>
+<tr><td>MN-DC01</td><td>Windows Server 2025 · AD DS · DNS</td><td><code>GPO-MedNova-DomainController-Telemetry</code></td><td>Universal Forwarder → TCP 9997</td></tr>
+<tr><td>MN-FS01</td><td>Windows Server 2025 · File Server · Splunk Enterprise</td><td><code>GPO-MedNova-FileServer-Telemetry</code></td><td>Local Splunk Event Log input</td></tr>
+</tbody>
+</table>
+<p>All three systems belong to the <code>mednova.test</code> environment. The policies have distinct scopes: endpoint process/PowerShell telemetry, Domain Controller auditing, and File Server object/share auditing.</p>
+
+<h2>3. Group Policy Configuration</h2>
+<h3>3.1 Workstation — GPO-MedNova-Windows-Telemetry</h3>
+<table>
+<thead><tr><th>Policy area</th><th>Configured capability</th><th>Relevant event evidence</th></tr></thead>
+<tbody>
+<tr><td>PowerShell Module Logging</td><td>Records activity from configured PowerShell modules.</td><td>Event ID 4103</td></tr>
+<tr><td>PowerShell Script Block Logging</td><td>Records processed PowerShell script blocks.</td><td>Event ID 4104</td></tr>
+<tr><td>Process Creation auditing</td><td>Audits process creation and includes command-line information.</td><td>Event ID 4688</td></tr>
+</tbody>
+</table>
+<p>These settings improve visibility into administrative commands, script execution, and process launches on MN-CLIENT01.</p>
+
+<h3>3.2 Domain Controller — GPO-MedNova-DomainController-Telemetry</h3>
+<table>
+<thead><tr><th>Policy area</th><th>Configured capability</th><th>Validation reference</th></tr></thead>
+<tbody>
+<tr><td>Advanced Audit Policy</td><td>Account Logon, Account Management, Directory Service Access, Detailed Tracking, and Logon/Logoff auditing.</td><td>Windows Security event channels</td></tr>
+<tr><td>Active Directory change auditing</td><td>Audits relevant directory service changes.</td><td>Event ID 5136 observed for a controlled user-object description change</td></tr>
+<tr><td>PowerShell logging</td><td>Module logging and Script Block logging.</td><td>Events 4103 and 4104</td></tr>
+<tr><td>PowerShell transcription</td><td>Enables session transcription for command/session records.</td><td>Transcript output is separate from the Windows Event Log channel</td></tr>
+</tbody>
+</table>
+<p>The 5136 validation used a controlled modification of the <code>description</code> attribute on a domain user object. The resulting directory-change event was observed in Splunk.</p>
+
+<h3>3.3 File Server — GPO-MedNova-FileServer-Telemetry</h3>
+<table>
+<thead><tr><th>Policy area</th><th>Configured capability</th><th>Relevant event evidence</th></tr></thead>
+<tbody>
+<tr><td>Object Access — File System</td><td>Audits configured file-system access attempts for success and failure.</td><td>Event ID 4663; related object deletion Event ID 4660</td></tr>
+<tr><td>File Share</td><td>Audits access to network shares.</td><td>Event ID 5140</td></tr>
+<tr><td>Detailed File Share</td><td>Records detailed share-level access checks.</td><td>Event ID 5145</td></tr>
+</tbody>
+</table>
+<p>Testing confirmed file creation, read, and deletion activity on the IT share. A write attempt against the Finance directory was denied by effective NTFS permissions.</p>
+
+<h2>4. GPO-to-SIEM Telemetry Pipeline</h2>
+<div class="flow">
+<div class="node"><strong>Group Policy</strong><br><span class="label">Audit and PowerShell settings</span></div>
+<div class="arrow">→</div>
+<div class="node"><strong>Windows Event Logging</strong><br><span class="label">Security and PowerShell channels</span></div>
+<div class="arrow">→</div>
+<div class="node"><strong>Splunk Enterprise</strong><br><span class="label">Search, statistics and investigation</span></div>
+</div>
+<table>
+<thead><tr><th>Origin</th><th>Telemetry family</th><th>Splunk index</th><th>Transport</th></tr></thead>
+<tbody>
+<tr><td>MN-CLIENT01</td><td>Windows Security, PowerShell, Defender</td><td><code>windows</code></td><td>Universal Forwarder · 9997</td></tr>
+<tr><td>MN-CLIENT01</td><td>Sysmon</td><td><code>sysmon</code></td><td>Universal Forwarder · 9997</td></tr>
+<tr><td>MN-DC01</td><td>Windows Security, PowerShell, Defender</td><td><code>windows</code></td><td>Universal Forwarder · 9997</td></tr>
+<tr><td>MN-DC01</td><td>Sysmon</td><td><code>sysmon</code></td><td>Universal Forwarder · 9997</td></tr>
+<tr><td>MN-FS01</td><td>Windows Security / File Server auditing</td><td><code>windows</code></td><td>Local Splunk Event Log input</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>Collection distinction:</strong> Sysmon is a separate endpoint telemetry source collected alongside native Windows Event Logs. The GPO audit settings described above are not presented as the mechanism that generates Sysmon events.</div>
+
+<h2>5. Validation Summary</h2>
+<table>
+<thead><tr><th>Validation</th><th>Observed result</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Windows endpoint telemetry</td><td>Windows Security, PowerShell, and Defender sources are searchable for MN-CLIENT01 and MN-DC01.</td><td><a href="../Evidence/01-Windows-Endpoint-Telemetry.png">Evidence 01</a></td></tr>
+<tr><td>Sysmon collection</td><td>Sysmon event activity from both Windows systems is searchable in the dedicated index.</td><td><a href="../Evidence/02-Sysmon-Endpoint-Telemetry.png">Evidence 02</a></td></tr>
+<tr><td>File Server auditing</td><td>Events 4660, 4663, 5140, and 5145 are searchable for MN-FS01.</td><td><a href="../Evidence/03-File-Server-Auditing.png">Evidence 03</a></td></tr>
+<tr><td>Directory modification</td><td>Event ID 5136 was observed after a controlled AD user-object description change.</td><td>Recorded validation; no dedicated screenshot in the Evidence set</td></tr>
+</tbody>
+</table>
+
+<h2>6. Evidence Gallery</h2>
+<div class="evidence">
+<figure><a href="../Evidence/01-Windows-Endpoint-Telemetry.png"><img src="../Evidence/01-Windows-Endpoint-Telemetry.png" alt="Windows Security and endpoint telemetry statistics in Splunk"></a><figcaption><strong>Evidence 01 — Windows Endpoint Telemetry</strong><br>Windows Security, PowerShell, and Defender telemetry.</figcaption></figure>
+<figure><a href="../Evidence/02-Sysmon-Endpoint-Telemetry.png"><img src="../Evidence/02-Sysmon-Endpoint-Telemetry.png" alt="Sysmon telemetry statistics in Splunk"></a><figcaption><strong>Evidence 02 — Sysmon</strong><br>Sysmon activity distribution across Windows endpoints.</figcaption></figure>
+<figure><a href="../Evidence/03-File-Server-Auditing.png"><img src="../Evidence/03-File-Server-Auditing.png" alt="File Server auditing statistics in Splunk"></a><figcaption><strong>Evidence 03 — File Server Auditing</strong><br>Object access/deletion and network share auditing.</figcaption></figure>
+</div>
+
+<h2>7. Technical Limitations and Evidence Boundaries</h2>
+<ul>
+<li><strong>GPMC export coverage:</strong> the repository contains a GPMC Resultant Set of Policy report for MN-CLIENT01 from Chapter 01. It is not an exported GPMC report for the three Chapter 02 telemetry GPOs. This report documents their implementation scope and the corresponding observed SIEM telemetry; it does not claim that individual GPMC HTML exports for all three policies are attached.</li>
+<li><strong>File Server denial semantics:</strong> Event ID 5145 is a share-level access check and does not, by itself, prove that NTFS authorized the requested operation. The Finance write test was denied by effective NTFS permissions; a corresponding denied handle-request Event ID 4656 was not observed in the tested interval.</li>
+<li><strong>Event availability:</strong> an audit policy enables event generation for matching audited activity and configured SACLs; it does not guarantee every event ID appears continuously. Event generation depends on the action, object audit configuration, and applicable audit policy.</li>
+<li><strong>Sysmon:</strong> Sysmon installation/configuration and event collection are treated as a separate telemetry layer alongside GPO-managed native Windows auditing.</li>
+</ul>
+
+<h2>8. Conclusion</h2>
+<p>Chapter 02 extends the Group Policy foundation from Chapter 01 into targeted Windows security telemetry. Three dedicated telemetry GPOs cover the domain workstation, Domain Controller, and File Server. Their corresponding Windows event families are collected centrally in Splunk, alongside Sysmon telemetry, and made searchable for subsequent SOC investigation and correlation.</p>
+<p>For the complete multi-source SIEM implementation—including pfSense, Suricata, Zeek, PostgreSQL, and IIS—see the <a href="./MedNova-Splunk-Ingestion-Report.html">MedNova Splunk Enterprise Ingestion Report</a>.</p>
+
+<footer>MedNova Systems · Chapter 02 · Group Policy & Windows Telemetry · Prepared 2026-12-27</footer>
+</main>
+</body>
+</html>
