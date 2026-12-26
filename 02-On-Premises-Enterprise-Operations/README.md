@@ -46,8 +46,7 @@ Splunk Enterprise runs on MN-FS01: Web TCP 8000, Universal Forwarder receiver TC
 ## Evidence and Report
 
 - [Evidence screenshots and validation notes](./Evidence/)
-- [GPO & Windows Telemetry Report](./Reports/MedNova-GPO-Windows-Telemetry-Report.html)
-- [Splunk ingestion report](./Reports/MedNova-Splunk-Ingestion-Report.html)
+- [Technical implementation report](./Reports/MedNova-Splunk-Ingestion-Report.html)
 - [Architecture diagram](./Architecture/)
 
 ## Known Limitations
