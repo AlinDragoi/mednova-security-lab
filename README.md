@@ -1,53 +1,65 @@
 # MedNova Systems — Enterprise Cybersecurity Lab
 
-A hands-on enterprise cybersecurity project focused on designing, deploying, and securing a simulated corporate IT environment.
+A hands-on enterprise cybersecurity project focused on designing, deploying, securing, monitoring, and testing a simulated corporate IT environment.
 
-The project explores enterprise infrastructure, identity management, endpoint security, cloud security, security monitoring, threat detection, incident response, and security automation.
+MedNova Systems represents a fictional healthcare-technology company. The lab is built incrementally, with each chapter adding practical enterprise capabilities and validating them through configuration, telemetry, tests, and technical documentation.
 
-## Project Overview
+## Project Progress
 
-MedNova Systems simulates the IT infrastructure of a fictional company in the healthcare technology sector.
+| Chapter | Focus | Status |
+|---|---|---|
+| 01 | Identity & Endpoint Security | Completed |
+| 02 | On-Premises Enterprise Operations | Completed as a lab build milestone |
+| 03 | Hybrid Cloud Security Ecosystem | Planned |
+| 04 | Advanced Automation & AI Security | Planned |
+| 05 | Enterprise Technology Integration | Planned |
+| 06 | Enterprise Adversarial Testing & Resilience | Planned |
 
-The objective is to build a realistic enterprise environment and implement security controls through practical configuration, testing, and documentation.
+## Implemented Environment
 
-## Implemented Components
+### Chapter 01 — Identity & Endpoint Security
+- Windows Server 2025 Active Directory Domain Services and DNS.
+- Domain structure, organizational units, users, and security groups.
+- Windows 11 Enterprise domain-joined workstation.
+- Group Policy management and Windows Defender Firewall baseline.
 
-### 01. Active Directory & Endpoint Security
+[Chapter 01 documentation](./01-AD-Endpoint-Security/)
 
-- Windows Server 2025 configured as an Active Directory Domain Controller.
-- Active Directory Domain Services (AD DS) and DNS.
-- Organizational Units (OUs) and security groups.
-- Separate standard user and administrative accounts.
-- Windows 11 Enterprise joined to the domain.
-- Centralized Group Policy management.
-- Windows Defender Firewall baseline.
-- Inbound traffic blocked by default; outbound traffic allowed by default.
-- Firewall logging for dropped packets.
-- Practical validation of blocked ICMP traffic.
+### Chapter 02 — On-Premises Enterprise Operations
+- Windows Server 2025 domain controller, file server, and Windows endpoint telemetry.
+- Splunk Enterprise for centralized security logging and investigation.
+- Sysmon and Windows Event Log collection.
+- pfSense CE with Suricata IDS telemetry.
+- Zeek Network Security Monitoring.
+- PostgreSQL security auditing and monitoring.
+- File Server access auditing and backup/recovery exercises.
 
-### Lab Architecture
+[Chapter 02 documentation](./02-On-Premises-Enterprise-Operations/)
 
-- Virtualization: VMware Workstation
-- Network: VMware NAT (VMnet8)
-- Domain Controller: MN-DC01
-- Workstation: MN-CLIENT01
-- Domain: mednova.test
+## Technology Areas
 
-### Planned Areas of Development
+- Identity and access management: Active Directory, Group Policy, Microsoft Entra ID (planned).
+- SIEM and monitoring: Splunk Enterprise.
+- Endpoint telemetry: Windows Event Logging, Sysmon, Microsoft Defender.
+- Network security monitoring: pfSense, Suricata, Zeek.
+- Database security: PostgreSQL auditing.
+- Automation and orchestration: Logic Apps, Microsoft Graph API, SOAR, and AI-assisted workflows (planned).
 
-- Hybrid Identity and Cloud Security
-- Privileged Identity and Access Management
-- Security Information and Event Management (SIEM)
-- Threat Detection and Hunting
-- Digital Forensics and Incident Response
-- Security Automation and Orchestration (SOAR)
-- Vulnerability Management
-- Governance and Compliance
+## Project Methodology
 
-## Project Philosophy
+The goal is practical security engineering rather than a collection of unconnected product installations. Each major control is configured, tested, and documented. Future chapters will use controlled adversary emulation to evaluate prevention, detection, investigation, containment, eradication, and recovery.
 
-The focus is on practical implementation rather than theoretical configuration alone.
+## Important Lab Limitations
 
-Each component is validated through hands-on testing, technical evidence, and documentation.
+- Chapter 02 is complete as an implementation milestone, but not every disaster-recovery path has been validated.
+- PostgreSQL backup and restore were validated.
+- File Server backup copy completed without errors; a separate restore test remains outstanding.
+- Active Directory System State backup did not succeed and is documented as an outstanding recovery gap.
+- Zeek sensor visibility depends on which traffic VMware delivers to its monitoring interface; full east-west visibility is not assumed.
+
+## Safety and Data Handling
+
+This is a controlled lab. No production credentials, tokens, private keys, or sensitive personal or tenant data should be committed. Malware detonation is reserved for a later chapter and must use an isolated environment.
 
 **Status:** Active development.
+
