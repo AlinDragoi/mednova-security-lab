@@ -1,56 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
 <defs>
-  <style>
-    .bg{fill:#0b1220}.panel{fill:#111c2e;stroke:#49627f;stroke-width:2}.host{fill:#16263b;stroke:#6f91b8;stroke-width:2}.cloud{fill:#122b3b;stroke:#4fa4b8;stroke-width:2}.txt{font: bold 22px Arial,sans-serif;fill:#edf4fc}.small{font:16px Arial,sans-serif;fill:#c5d3e2}.tiny{font:14px Arial,sans-serif;fill:#aebfd1}.line{stroke:#8ba8c7;stroke-width:3;fill:none}.tele{stroke:#4db6ac;stroke-width:3;fill:none;stroke-dasharray:9 7}.label{font:bold 17px Arial,sans-serif;fill:#8ee0d4}
-  </style>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8ba8c7"/></marker>
-  <marker id="tarrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4db6ac"/></marker>
+ <style>
+  .bg{fill:#070d17}.panel{fill:#101c2c;stroke:#294d70;stroke-width:2}.source{fill:#102b48;stroke:#248ed0;stroke-width:2}.splunk{fill:#102d32;stroke:#31b6a8;stroke-width:3}.title{font:700 32px Arial,sans-serif;fill:#f4f8fc}.sub{font:18px Arial,sans-serif;fill:#afc3d8}.h{font:700 22px Arial,sans-serif;fill:#eaf4ff}.t{font:17px Arial,sans-serif;fill:#d6e3ef}.small{font:14px Arial,sans-serif;fill:#aebfd0}.port{font:700 15px Arial,sans-serif;fill:#83e3d6}.idx{font:700 15px Arial,sans-serif;fill:#b5e9ff}.arrow{fill:none;stroke:#3da8ee;stroke-width:3;marker-end:url(#a)}.push{fill:none;stroke:#42c7b5;stroke-width:3;marker-end:url(#b)}.local{fill:none;stroke:#e6b45e;stroke-width:3;marker-end:url(#c)}.dash{stroke-dasharray:8 7}
+ </style>
+ <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#3da8ee"/></marker>
+ <marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#42c7b5"/></marker>
+ <marker id="c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#e6b45e"/></marker>
 </defs>
-<rect class="bg" width="1400" height="850"/>
-<text x="60" y="58" class="txt" font-size="30">MedNova Systems — Chapter 02 On-Premises Architecture</text>
-<text x="60" y="88" class="small">VMware Workstation · VMnet2 · 10.10.10.0/24 · mednova.test</text>
-<rect x="45" y="125" width="1310" height="520" rx="18" class="panel"/>
-<text x="75" y="165" class="txt">MedNova Lab Network — 10.10.10.0/24</text>
-<rect x="90" y="215" width="250" height="145" rx="12" class="host"/>
-<text x="115" y="250" class="txt">MN-FW01</text>
-<text x="115" y="282" class="small">pfSense CE 2.9.2</text>
-<text x="115" y="310" class="small">Gateway · DHCP</text>
-<text x="115" y="338" class="small">Suricata IDS / EVE JSON</text>
-<rect x="430" y="215" width="250" height="145" rx="12" class="host"/>
-<text x="455" y="250" class="txt">MN-DC01</text>
-<text x="455" y="282" class="small">Windows Server 2025</text>
-<text x="455" y="310" class="small">AD DS · DNS</text>
-<text x="455" y="338" class="small">GPO · Security Auditing</text>
-<rect x="770" y="215" width="250" height="145" rx="12" class="host"/>
-<text x="795" y="250" class="txt">MN-FS01</text>
-<text x="795" y="282" class="small">Windows Server 2025</text>
-<text x="795" y="310" class="small">File Server · PostgreSQL</text>
-<text x="795" y="338" class="small">Splunk Enterprise</text>
-<rect x="1110" y="215" width="200" height="145" rx="12" class="host"/>
-<text x="1135" y="250" class="txt">MN-CLIENT01</text>
-<text x="1135" y="282" class="small">Windows 11 Enterprise</text>
-<text x="1135" y="310" class="small">Domain joined</text>
-<text x="1135" y="338" class="small">Sysmon · Defender</text>
-<path d="M340 285 H430 M680 285 H770 M1020 285 H1110" class="line" marker-end="url(#arrow)"/>
-<text x="356" y="270" class="tiny">Routing / DNS / AD</text>
-<text x="696" y="270" class="tiny">SMB / AD / DNS</text>
-<text x="1030" y="270" class="tiny">Domain services</text>
-<rect x="430" y="445" width="250" height="135" rx="12" class="cloud"/>
-<text x="455" y="480" class="txt">MN-ZEEK01</text>
-<text x="455" y="512" class="small">Ubuntu Server 24.04</text>
-<text x="455" y="540" class="small">Zeek 9.0.2</text>
-<text x="455" y="565" class="small">Network protocol metadata</text>
-<path d="M555 360 V445" class="line" marker-end="url(#arrow)"/>
-<text x="575" y="410" class="tiny">Observed traffic*</text>
-<rect x="770" y="445" width="250" height="135" rx="12" class="cloud"/>
-<text x="795" y="480" class="txt">Splunk Enterprise</text>
-<text x="795" y="512" class="small">Central SIEM / Search</text>
-<text x="795" y="540" class="small">Indexes: windows, sysmon</text>
-<text x="795" y="565" class="small">suricata, pfsense, zeek, postgresql</text>
-<path d="M215 360 V400 H895 V445" class="tele" marker-end="url(#tarrow)"/>
-<path d="M555 360 V405 H895 V445" class="tele" marker-end="url(#tarrow)"/>
-<path d="M895 360 V445" class="tele" marker-end="url(#tarrow)"/>
-<path d="M1210 360 V420 H995 V445" class="tele" marker-end="url(#tarrow)"/>
-<text x="1070" y="405" class="label">Telemetry forwarding</text>
-<text x="75" y="610" class="tiny">* Zeek visibility depends on traffic delivered to its interface; VMware VMnet2 is not an automatic SPAN port.</text>
+<rect class="bg" width="1600" height="1120"/>
+<text x="55" y="58" class="title">MedNova Systems — Chapter 02</text>
+<text x="55" y="91" class="sub">On-Premises Enterprise Operations · Enterprise-wide Splunk ingestion at lab scale</text>
+
+<rect x="45" y="125" width="1510" height="665" rx="22" class="panel"/>
+<text x="75" y="166" class="h">VMware Workstation · VMnet2 LAN · 10.10.10.0/24</text>
+
+<!-- endpoint / identity -->
+<rect x="80" y="205" width="335" height="190" rx="14" class="source"/>
+<text x="105" y="242" class="h">MN-DC01 · 10.10.10.10</text>
+<text x="105" y="276" class="t">Windows Server 2025</text>
+<text x="105" y="306" class="t">AD DS · DNS · Domain Controller</text>
+<text x="105" y="341" class="small">Security · Defender · Sysmon</text>
+<text x="105" y="366" class="small">PowerShell · AD change auditing</text>
+<text x="105" y="386" class="port">Universal Forwarder → TCP 9997</text>
+
+<rect x="80" y="445" width="335" height="170" rx="14" class="source"/>
+<text x="105" y="482" class="h">MN-CLIENT01 · DHCP</text>
+<text x="105" y="516" class="t">Windows 11 Enterprise</text>
+<text x="105" y="550" class="small">Security · Defender · Sysmon</text>
+<text x="105" y="575" class="small">PowerShell Operational (4103/4104)</text>
+<text x="105" y="603" class="port">Universal Forwarder → TCP 9997</text>
+
+<!-- file server -->
+<rect x="470" y="205" width="380" height="410" rx="14" class="source"/>
+<text x="495" y="242" class="h">MN-FS01 · 10.10.10.20</text>
+<text x="495" y="276" class="t">Windows Server 2025</text>
+<line x1="495" y1="295" x2="825" y2="295" stroke="#416789"/>
+<text x="495" y="329" class="h">File Server</text>
+<text x="495" y="359" class="small">SMB · NTFS · Object Access auditing</text>
+<text x="495" y="386" class="small">Security events: 5140, 5145, 4663, 4660</text>
+<line x1="495" y1="406" x2="825" y2="406" stroke="#416789"/>
+<text x="495" y="443" class="h">PostgreSQL 18</text>
+<text x="495" y="473" class="small">Connection · Disconnection · SQL statements</text>
+<text x="495" y="500" class="small">Authentication failures · privilege changes</text>
+<line x1="495" y1="520" x2="825" y2="520" stroke="#416789"/>
+<text x="495" y="556" class="h">Splunk Enterprise</text>
+<text x="495" y="584" class="small">Local Windows Event Log + PostgreSQL file inputs</text>
+<text x="495" y="606" class="port">Web 8000 · HEC 8088 · Receiver 9997</text>
+
+<!-- network firewall -->
+<rect x="905" y="205" width="275" height="190" rx="14" class="source"/>
+<text x="930" y="242" class="h">MN-FW01 · 10.10.10.1</text>
+<text x="930" y="276" class="t">pfSense CE 2.9.2</text>
+<text x="930" y="310" class="small">Gateway · DHCP</text>
+<text x="930" y="339" class="small">pfSense system logs</text>
+<text x="930" y="367" class="small">Suricata IDS · EVE JSON</text>
+<text x="930" y="389" class="port">syslog-ng → HEC 8088</text>
+
+<rect x="905" y="445" width="275" height="170" rx="14" class="source"/>
+<text x="930" y="482" class="h">MN-ZEEK01 · 10.10.10.30</text>
+<text x="930" y="516" class="t">Ubuntu Server 24.04.5</text>
+<text x="930" y="550" class="small">Zeek 9.0.2 · conn / DNS / SMB</text>
+<text x="930" y="575" class="small">HTTP / TLS / LDAP / Kerberos</text>
+<text x="930" y="603" class="port">Universal Forwarder → TCP 9997</text>
+
+<!-- Splunk panel -->
+<rect x="1240" y="250" width="270" height="335" rx="16" class="splunk"/>
+<text x="1270" y="292" class="h">SPLUNK</text>
+<text x="1270" y="326" class="h">Enterprise</text>
+<text x="1270" y="360" class="t">MN-FS01 · 10.10.10.20</text>
+<line x1="1265" y1="380" x2="1485" y2="380" stroke="#3b867f"/>
+<text x="1270" y="415" class="port">Receiving :9997</text>
+<text x="1270" y="445" class="port">HTTP Event Collector :8088</text>
+<text x="1270" y="475" class="port">Web interface :8000</text>
+<text x="1270" y="515" class="small">Search · Correlation</text>
+<text x="1270" y="540" class="small">Dashboards · Investigation</text>
+<text x="1270" y="565" class="small">Detection engineering</text>
+
+<!-- Ingestion paths -->
+<path d="M415 295 H440 V690 H1370 V585" class="arrow"/>
+<path d="M415 530 H450 V705 H1400 V585" class="arrow"/>
+<path d="M850 395 H1205 V420 H1240" class="local"/>
+<path d="M850 535 H1205 V450 H1240" class="local"/>
+<path d="M1180 300 H1210 V485 H1240" class="push"/>
+<path d="M1180 535 H1218 V555 H1240" class="arrow"/>
+
+<text x="101" y="675" class="small">Windows event channels &amp; Sysmon</text>
+<text x="510" y="685" class="small">Local inputs on Splunk Enterprise</text>
+<text x="1030" y="680" class="small">Syslog-ng / HEC</text>
+
+<!-- Domain / network services -->
+<rect x="80" y="715" width="330" height="52" rx="10" fill="#16293c" stroke="#526d87"/>
+<text x="103" y="748" class="t">Active Directory: mednova.test · DNS: 10.10.10.10</text>
+
+<!-- Index legend -->
+<rect x="45" y="825" width="1510" height="245" rx="18" class="panel"/>
+<text x="75" y="868" class="h">Splunk index coverage</text>
+<rect x="80" y="900" width="450" height="65" rx="10" fill="#132c46" stroke="#248ed0"/>
+<text x="105" y="928" class="idx">index=windows</text>
+<text x="105" y="950" class="small">Windows Security · PowerShell · Defender · File Server</text>
+<rect x="575" y="900" width="450" height="65" rx="10" fill="#132c46" stroke="#248ed0"/>
+<text x="600" y="928" class="idx">index=sysmon</text>
+<text x="600" y="950" class="small">Sysmon operational telemetry from Windows systems</text>
+<rect x="1070" y="900" width="430" height="65" rx="10" fill="#132c46" stroke="#248ed0"/>
+<text x="1095" y="928" class="idx">index=pfsense · index=suricata</text>
+<text x="1095" y="950" class="small">Firewall / system logs · Suricata EVE JSON</text>
+<rect x="80" y="980" width="450" height="65" rx="10" fill="#132c46" stroke="#248ed0"/>
+<text x="105" y="1008" class="idx">index=zeek</text>
+<text x="105" y="1030" class="small">Zeek protocol metadata · sourcetype=zeek:tsv</text>
+<rect x="575" y="980" width="450" height="65" rx="10" fill="#132c46" stroke="#248ed0"/>
+<text x="600" y="1008" class="idx">index=postgresql</text>
+<text x="600" y="1030" class="small">PostgreSQL server and audit logs</text>
+<text x="1070" y="1010" class="small">Collection paths: Universal Forwarder · HEC · local inputs</text>
+<text x="1070" y="1034" class="small">Enterprise-style centralized ingestion at lab scale</text>
 </svg>
