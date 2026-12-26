@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<defs>
+  <style>
+    .bg{fill:#0b1220}.panel{fill:#111c2e;stroke:#49627f;stroke-width:2}.host{fill:#16263b;stroke:#6f91b8;stroke-width:2}.cloud{fill:#122b3b;stroke:#4fa4b8;stroke-width:2}.txt{font: bold 22px Arial,sans-serif;fill:#edf4fc}.small{font:16px Arial,sans-serif;fill:#c5d3e2}.tiny{font:14px Arial,sans-serif;fill:#aebfd1}.line{stroke:#8ba8c7;stroke-width:3;fill:none}.tele{stroke:#4db6ac;stroke-width:3;fill:none;stroke-dasharray:9 7}.label{font:bold 17px Arial,sans-serif;fill:#8ee0d4}
+  </style>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8ba8c7"/></marker>
+  <marker id="tarrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4db6ac"/></marker>
+</defs>
+<rect class="bg" width="1400" height="850"/>
+<text x="60" y="58" class="txt" font-size="30">MedNova Systems — Chapter 02 On-Premises Architecture</text>
+<text x="60" y="88" class="small">VMware Workstation · VMnet2 · 10.10.10.0/24 · mednova.test</text>
+<rect x="45" y="125" width="1310" height="520" rx="18" class="panel"/>
+<text x="75" y="165" class="txt">MedNova Lab Network — 10.10.10.0/24</text>
+<rect x="90" y="215" width="250" height="145" rx="12" class="host"/>
+<text x="115" y="250" class="txt">MN-FW01</text>
+<text x="115" y="282" class="small">pfSense CE 2.9.2</text>
+<text x="115" y="310" class="small">Gateway · DHCP</text>
+<text x="115" y="338" class="small">Suricata IDS / EVE JSON</text>
+<rect x="430" y="215" width="250" height="145" rx="12" class="host"/>
+<text x="455" y="250" class="txt">MN-DC01</text>
+<text x="455" y="282" class="small">Windows Server 2025</text>
+<text x="455" y="310" class="small">AD DS · DNS</text>
+<text x="455" y="338" class="small">GPO · Security Auditing</text>
+<rect x="770" y="215" width="250" height="145" rx="12" class="host"/>
+<text x="795" y="250" class="txt">MN-FS01</text>
+<text x="795" y="282" class="small">Windows Server 2025</text>
+<text x="795" y="310" class="small">File Server · PostgreSQL</text>
+<text x="795" y="338" class="small">Splunk Enterprise</text>
+<rect x="1110" y="215" width="200" height="145" rx="12" class="host"/>
+<text x="1135" y="250" class="txt">MN-CLIENT01</text>
+<text x="1135" y="282" class="small">Windows 11 Enterprise</text>
+<text x="1135" y="310" class="small">Domain joined</text>
+<text x="1135" y="338" class="small">Sysmon · Defender</text>
+<path d="M340 285 H430 M680 285 H770 M1020 285 H1110" class="line" marker-end="url(#arrow)"/>
+<text x="356" y="270" class="tiny">Routing / DNS / AD</text>
+<text x="696" y="270" class="tiny">SMB / AD / DNS</text>
+<text x="1030" y="270" class="tiny">Domain services</text>
+<rect x="430" y="445" width="250" height="135" rx="12" class="cloud"/>
+<text x="455" y="480" class="txt">MN-ZEEK01</text>
+<text x="455" y="512" class="small">Ubuntu Server 24.04</text>
+<text x="455" y="540" class="small">Zeek 9.0.2</text>
+<text x="455" y="565" class="small">Network protocol metadata</text>
+<path d="M555 360 V445" class="line" marker-end="url(#arrow)"/>
+<text x="575" y="410" class="tiny">Observed traffic*</text>
+<rect x="770" y="445" width="250" height="135" rx="12" class="cloud"/>
+<text x="795" y="480" class="txt">Splunk Enterprise</text>
+<text x="795" y="512" class="small">Central SIEM / Search</text>
+<text x="795" y="540" class="small">Indexes: windows, sysmon</text>
+<text x="795" y="565" class="small">suricata, pfsense, zeek, postgresql</text>
+<path d="M215 360 V400 H895 V445" class="tele" marker-end="url(#tarrow)"/>
+<path d="M555 360 V405 H895 V445" class="tele" marker-end="url(#tarrow)"/>
+<path d="M895 360 V445" class="tele" marker-end="url(#tarrow)"/>
+<path d="M1210 360 V420 H995 V445" class="tele" marker-end="url(#tarrow)"/>
+<text x="1070" y="405" class="label">Telemetry forwarding</text>
+<text x="75" y="610" class="tiny">* Zeek visibility depends on traffic delivered to its interface; VMware VMnet2 is not an automatic SPAN port.</text>
+</svg>
