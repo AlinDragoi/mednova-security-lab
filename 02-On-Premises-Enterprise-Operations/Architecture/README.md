@@ -1,19 +1,17 @@
 # Architecture
 
-## Chapter 02 — Enterprise Splunk Ingestion Architecture
+## Chapter 02 — Enterprise Splunk Ingestion
 
-The main architecture deliverable documents how every configured on-premises source sends telemetry to the central Splunk Enterprise instance on MN-FS01.
+The diagram shows the implemented on-premises environment and the data paths into Splunk Enterprise on MN-FS01.
 
-[Open the full architecture diagram](./MedNova-On-Premises-Architecture.svg)
+[Open the architecture diagram](./MedNova-On-Premises-Architecture.svg)
 
-The diagram includes:
-- Windows and Active Directory telemetry from MN-DC01 and MN-CLIENT01.
-- File Server Security auditing and PostgreSQL logs from MN-FS01.
-- pfSense system logs and Suricata EVE JSON from MN-FW01.
-- Zeek protocol logs from MN-ZEEK01.
-- Collection paths through Universal Forwarder, HEC, and local inputs.
-- Splunk indexes used for each telemetry family.
+Included telemetry sources:
+- MN-DC01 and MN-CLIENT01: Windows Event Logs and Sysmon.
+- MN-FS01: File Server auditing, PostgreSQL logs, and IIS W3C access logs.
+- MN-FW01: pfSense system logs and Suricata EVE JSON.
+- MN-ZEEK01: Zeek protocol logs.
 
-**Splunk endpoints:** Web 8000 · Universal Forwarder receiving 9997 · HEC 8088.
+Collection paths: Universal Forwarder (TCP 9997), HTTP Event Collector (TCP 8088), and local Splunk inputs. Splunk Web is available on TCP 8000.
 
-The design represents the current lab implementation. It does not imply a distributed or high-availability Splunk cluster.
+The design represents a centralized, single-instance lab deployment; it does not imply a distributed or high-availability Splunk cluster.

@@ -1,23 +1,17 @@
-# Evidence
+# Evidence — Chapter 02
 
-## Chapter 02 — Splunk Ingestion Validation
+The screenshots below were captured from the running MedNova Splunk instance. They demonstrate that the configured telemetry sources are searchable in their designated indexes.
 
-This folder records validation evidence for the primary Chapter 02 objective: ingesting telemetry from all configured enterprise lab sources into Splunk.
+| File | Evidence |
+|---|---|
+| [01-Windows-Endpoint-Telemetry.webp](./01-Windows-Endpoint-Telemetry.webp) | Windows Security, PowerShell, and Defender events from MN-DC01 and MN-CLIENT01 |
+| [02-Sysmon-Endpoint-Telemetry.webp](./02-Sysmon-Endpoint-Telemetry.webp) | Sysmon event distribution across both Windows systems |
+| [03-File-Server-Auditing.webp](./03-File-Server-Auditing.webp) | File/share auditing events from MN-FS01 |
+| [04-pfSense-Firewall-Telemetry.webp](./04-pfSense-Firewall-Telemetry.webp) | pfSense system-log ingestion (`pfsense:syslog`) |
+| [05-Suricata-IDS-Telemetry.webp](./05-Suricata-IDS-Telemetry.webp) | Suricata EVE JSON event categories, including alerts |
+| [06-Zeek-Network-Telemetry.webp](./06-Zeek-Network-Telemetry.webp) | Zeek log-file ingestion into Splunk |
+| [08-IIS-Web-Server-Telemetry.webp](./08-IIS-Web-Server-Telemetry.webp) | IIS W3C HTTP requests and extracted response fields |
 
-[Open the ingestion validation register and SPL searches](./Splunk-Ingestion-Validation.md)
+**PostgreSQL:** SQL/audit and authentication tests were validated in Splunk, including failed authentication (SQLSTATE `28P01`), role/privilege operations, and DDL/DML activity. The dedicated image `07-PostgreSQL-Audit-Telemetry.webp` was not included in the latest evidence upload and remains to be added.
 
-The register distinguishes between:
-- Telemetry that was observed in the expected Splunk index.
-- Controlled tests and event IDs that were validated.
-- Known collection or visibility limitations.
-
-Screenshots should be added here only when captured from the actual MedNova environment. No synthetic Splunk screenshots or fabricated event counts are presented as evidence.
-
-Suggested screenshot set:
-1. Splunk index/source overview showing Windows, Sysmon, pfSense, Suricata, Zeek and PostgreSQL data.
-2. Windows Security, PowerShell and Defender event searches.
-3. Sysmon event search on MN-DC01 and MN-CLIENT01.
-4. Suricata EVE JSON events and pfSense system logs.
-5. Zeek connection/DNS/SMB events with parsed TSV fields.
-6. PostgreSQL SQL activity and failed-authentication events.
-7. MedNova Network Monitoring dashboard.
+The pfSense screenshot shows system/service messages; it must not be interpreted as proof of firewall filter PASS/BLOCK event parsing. The Zeek screenshot proves ingestion of available sensor logs, not complete east-west traffic visibility.
