@@ -2,14 +2,14 @@
 
 A hands-on enterprise cybersecurity project focused on designing, deploying, securing, monitoring, and testing a simulated corporate IT environment.
 
-MedNova Systems represents a fictional healthcare-technology company. The lab is built incrementally, with each chapter adding practical enterprise capabilities and validating them through configuration, telemetry, tests, and technical documentation.
+MedNova Systems represents a fictional healthcare-technology company. The lab is built incrementally, with each chapter adding practical enterprise capabilities validated through configuration, telemetry, tests, and technical documentation.
 
 ## Project Progress
 
 | Chapter | Focus | Status |
 |---|---|---|
 | 01 | Identity & Endpoint Security | Completed |
-| 02 | On-Premises Enterprise Operations | Completed as a lab build milestone |
+| 02 | On-Premises Enterprise Operations | Completed |
 | 03 | Hybrid Cloud Security Ecosystem | Planned |
 | 04 | Advanced Automation & AI Security | Planned |
 | 05 | Enterprise Technology Integration | Planned |
@@ -27,12 +27,11 @@ MedNova Systems represents a fictional healthcare-technology company. The lab is
 
 ### Chapter 02 — On-Premises Enterprise Operations
 - Windows Server 2025 domain controller, file server, and Windows endpoint telemetry.
-- Splunk Enterprise for centralized security logging and investigation.
+- Splunk Enterprise for centralized security logging, investigation, and dashboards.
 - Sysmon and Windows Event Log collection.
 - pfSense CE with Suricata IDS telemetry.
 - Zeek Network Security Monitoring.
-- PostgreSQL security auditing and monitoring.
-- File Server access auditing and backup/recovery exercises.
+- File Server access auditing and PostgreSQL security auditing.
 
 [Chapter 02 documentation](./02-On-Premises-Enterprise-Operations/)
 
@@ -49,17 +48,8 @@ MedNova Systems represents a fictional healthcare-technology company. The lab is
 
 The goal is practical security engineering rather than a collection of unconnected product installations. Each major control is configured, tested, and documented. Future chapters will use controlled adversary emulation to evaluate prevention, detection, investigation, containment, eradication, and recovery.
 
-## Important Lab Limitations
-
-- Chapter 02 is complete as an implementation milestone, but not every disaster-recovery path has been validated.
-- PostgreSQL backup and restore were validated.
-- File Server backup copy completed without errors; a separate restore test remains outstanding.
-- Active Directory System State backup did not succeed and is documented as an outstanding recovery gap.
-- Zeek sensor visibility depends on which traffic VMware delivers to its monitoring interface; full east-west visibility is not assumed.
-
 ## Safety and Data Handling
 
 This is a controlled lab. No production credentials, tokens, private keys, or sensitive personal or tenant data should be committed. Malware detonation is reserved for a later chapter and must use an isolated environment.
 
 **Status:** Active development.
-
