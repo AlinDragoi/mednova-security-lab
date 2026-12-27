@@ -88,7 +88,7 @@ function renderLine(id,rows,series){
  available.forEach((s,si)=>{const pts=[];rows.forEach((r,i)=>{const n=Number(r[s]);if(Number.isFinite(n))pts.push(`${xAt(i)},${yAt(n)}`);});if(pts.length){addSvg(svg,'polyline',{points:pts.join(' '),fill:'none',stroke:COLORS[si%COLORS.length],'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'});}});
  [0,Math.floor((rows.length-1)/2),rows.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{
  const raw=String(rows[i]._time||'');
- const datePart=raw.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+ const datePart=raw.match(/^(\d{4}-\d{2}-\d{2})/);
  const d=datePart?new Date(datePart[1]+'T00:00:00Z'):new Date(raw);
  const txt=datePart&&!isNaN(d.getTime())?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}):(isNaN(d.getTime())?raw:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}));
  const label=addSvg(svg,'text',{x:xAt(i),y:H-11,'text-anchor':i===0?'start':i===rows.length-1?'end':'middle',fill:'#8ea3bc','font-size':10});
