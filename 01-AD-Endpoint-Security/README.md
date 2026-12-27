@@ -1,6 +1,6 @@
 # Chapter 01 — Identity & Endpoint Security
 
-**Status:** Completed  
+**Status:** Complete  
 **Domain:** `mednova.test`  
 **Environment:** Windows Server 2025 · Windows 11 Enterprise · VMware Workstation
 
@@ -13,18 +13,20 @@
 
 The workstation is located in `mednova.test/MedNova/Workstations/Desktops`.
 
-## Implemented Controls
+## What was configured
 
-- Active Directory domain, organizational units, users, and security groups.
-- Domain password policy: minimum 13 characters, complexity enabled, history 24, maximum age 42 days.
-- Account lockout policy: threshold 10 attempts, duration 15 minutes.
-- `GPO-Workstations-Baseline` configures Windows Defender Firewall for Domain, Private, and Public profiles: firewall enabled, inbound connections blocked, outbound connections allowed, and dropped-packet logging enabled.
+- Active Directory domain, organizational units, users and security groups.
+- Domain password policy: minimum 13 characters, complexity enabled, history 24 and maximum age 42 days.
+- Account lockout policy: 10 failed attempts, with a 15-minute lockout.
+- `GPO-Workstations-Baseline` enables Windows Defender Firewall for Domain, Private and Public profiles, blocks inbound connections, allows outbound connections and enables dropped-packet logging.
 
 ## Validation
 
-The [GPMC report](./Reports/MedNova-GPO-Report.html) is a computer Resultant Set of Policy report for `MEDNOVA\\MN-CLIENT01`, generated on 10 December 2026. It records a successful policy refresh with no errors and shows `Default Domain Policy` and `GPO-Workstations-Baseline` as applied GPOs.
+The [GPMC report](./Reports/MedNova-GPO-Report.html) is the computer Resultant Set of Policy report for `MEDNOVA\\MN-CLIENT01`, generated on 10 December 2026. It records a successful policy refresh and shows `Default Domain Policy` and `GPO-Workstations-Baseline` as applied.
+
+The firewall screenshot was also captured on 10 December 2026, before the lab moved from its earlier `192.168.177.x` network to the current `VMnet2` network. The old addresses visible in that screenshot are historical; the current addressing is shown in the [Chapter 02 architecture](../02-On-Premises-Enterprise-Operations/Architecture/).
 
 - [Architecture diagram](./Architecture/)
-- [Firewall inbound-block evidence](./Evidence/)
+- [Firewall evidence](./Evidence/)
 
-**Report scope:** the GPMC HTML file documents the effective computer policy on MN-CLIENT01. It is not a full export of every GPO or every domain computer.
+The GPMC report describes the effective computer policy on MN-CLIENT01. It is not a domain-wide export of every GPO or every computer.
