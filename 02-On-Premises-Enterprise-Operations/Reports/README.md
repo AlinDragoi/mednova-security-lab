@@ -2,17 +2,20 @@
 
 This directory contains two generated HTML reports for **MedNova Chapter 02 — On-Premises Enterprise Operations**.
 
-## Snapshot freshness
+## Snapshot metadata and reconciliation
 
-Both HTML files are point-in-time snapshots, not live reports.
+Both HTML files are point-in-time snapshots, not live reports. Their displayed values must be read with their generation timestamps.
 
-- **Infrastructure report:** the checked-in file was generated at 2026-12-27 04:38:10. It records Splunk KV Store status as failed. The KV Store was subsequently repaired during lab work, so that field is stale. Regenerate this report through its existing generator after the current environment checks; do not edit the embedded HTML status manually.
-- **SOC dashboard snapshot:** the checked-in file was generated at 2026-12-27 04:48:21 and records 389,452 events, 7 active indexes, 5 monitored hosts, and 8 telemetry categories. It predates the Zeek recovery and the later DNS ingestion validation on 27 December. Regenerate it from the current dashboard before treating those figures as current.
+- **Infrastructure report:** [MedNova-Enterprise-Infrastructure-Report.html](./MedNova-Enterprise-Infrastructure-Report.html), generated **2026-12-27 08:40:56 +02:00**. At that collection time, the Splunk API response showed health `green`, license state `OK`, and KV Store status `ready`. The older note describing a failed KV Store at 04:38:10 referred to a previous snapshot and is no longer accurate for the checked-in report.
+- **SOC dashboard snapshot:** [MedNova-Ch02-SOC-Operations-Dashboard-Snapshot.html](./MedNova-Ch02-SOC-Operations-Dashboard-Snapshot.html), generated **2026-12-27 08:23:29**. Its embedded data records **489,054 events**, **7 active indexes**, **5 monitored hosts**, and **8 telemetry categories**. The seven index-distribution values sum to 489,054 within that snapshot.
 
+The Infrastructure Report contains two independently collected Splunk event totals: its index-inventory counters sum to **493,418**, while its telemetry-coverage query sums to **494,009** (a difference of **591**). The report's 494,009 dashboard KPI matches the telemetry-coverage total. The repository does not establish the reason for the 591-event difference, so the two query results should not be described as fully reconciled.
 
-## 01. Enterprise Infrastructure, Active Directory & Group Policy
+The Infrastructure Report also displays a counter named **“MedNova telemetry groups”** with value **108**. The report and the chapter documentation do not define that unit. It is not the same documented metric as the **eight telemetry categories**; do not compare or substitute the two values.
 
-**Report:** [MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html](./MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html)
+## 01. Enterprise Infrastructure & Telemetry Report
+
+**Report:** [MedNova-Enterprise-Infrastructure-Report.html](./MedNova-Enterprise-Infrastructure-Report.html)
 
 This report is a generated point-in-time snapshot. At generation time, it collects live information from `MN-DC01` and queries the Splunk management API on `MN-FS01`.
 
@@ -52,7 +55,7 @@ The snapshot presents eight telemetry categories across seven Splunk indexes. Fi
 
 The HTML report is self-contained, with its displayed data embedded directly in the file. It can be opened in a modern web browser without a Splunk account or a running MedNova lab.
 
-**Note:** this is a static dashboard snapshot, not a live Splunk dashboard. Event counts, timestamps, index coverage, and other collected values reflect the state of the environment when the report was generated.
+**Note:** this is a static dashboard snapshot, not a live Splunk dashboard. Event counts, timestamps, index coverage, and other collected values reflect the state of the environment when the report was generated. The SOC snapshot and Infrastructure Report were generated at different times and should not be expected to show identical event totals.
 
 ## Viewing the Reports
 
