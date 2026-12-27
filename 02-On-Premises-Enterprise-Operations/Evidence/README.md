@@ -9,8 +9,8 @@ The screenshots below were captured from the running MedNova lab. The first eigh
 | 01 | [Windows Endpoint Telemetry](./01-Windows-Endpoint-Telemetry.png) | Windows Security, PowerShell and Defender events from MN-DC01 and MN-CLIENT01 |
 | 02 | [Sysmon Endpoint Telemetry](./02-Sysmon-Endpoint-Telemetry.png) | Sysmon activity from both Windows systems |
 | 03 | [File Server Auditing](./03-File-Server-Auditing.png) | MN-FS01 file and share events: 4660, 4663, 5140 and 5145 |
-| 04 | [pfSense System Telemetry](./04-pfSense-Firewall-Telemetry.png) | pfSense system messages received in the `pfsense` index |
-| 05 | [Suricata Telemetry](./05-Suricata-IDS-Telemetry.png) | EVE JSON event types and IDS alerts |
+| 04 | [pfSense System Telemetry](./04-pfSense-System-Telemetry.png) | pfSense system messages received in the `pfsense` index |
+| 05 | [Suricata Telemetry](./05-Suricata-EVE-Telemetry.png) | EVE JSON event types and IDS alerts |
 | 06 | [Zeek Network Telemetry](./06-Zeek-Network-Telemetry.png) | Zeek protocol logs indexed in Splunk |
 | 07 | [PostgreSQL Audit Telemetry](./07-PostgreSQL-Audit-Telemetry.png) | SQL activity, privilege changes and failed authentication |
 | 08 | [IIS Web Telemetry](./08-IIS-Web-Server-Telemetry.png) | IIS requests and extracted HTTP response fields |
