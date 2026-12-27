@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+<title id="title">MedNova Systems — Chapter 02 On-Premises Enterprise Operations</title>
+<desc id="desc">The five virtual machines, VMnet2 topology, and verified collection paths into Splunk Enterprise.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081426"/><stop offset="1" stop-color="#0d1d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132944"/><stop offset="1" stop-color="#0e2037"/></linearGradient>
+  <linearGradient id="splunk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a39"/><stop offset="1" stop-color="#102c34"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#42c6f5"/></marker>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#55d6a0"/></marker>
+  <style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#eaf3ff}
+    .muted{fill:#a8bdd4}.small{font-size:16px}.tiny{font-size:13px}.body{font-size:18px}.head{font-size:25px;font-weight:700}.subhead{font-size:20px;font-weight:700}
+    .panel{fill:url(#panel);stroke:#28618b;stroke-width:2}.vm{fill:#102b49;stroke:#39a9e8;stroke-width:2}.green{fill:url(#splunk);stroke:#55d6a0;stroke-width:2.5}
+    .line{stroke:#42c6f5;stroke-width:3;fill:none;marker-end:url(#arrow)}.lineGreen{stroke:#55d6a0;stroke-width:3;fill:none;marker-end:url(#arrowGreen)}
+    .chip{fill:#173c5a;stroke:#377eaa;stroke-width:1}.accent{fill:#65c7ff}.greenText{fill:#75e2b3}
+  </style>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/>
+<rect x="36" y="28" width="1528" height="110" rx="18" fill="#0d2038" stroke="#28618b" stroke-width="2"/>
+<text x="66" y="70" class="head">MedNova Systems</text>
+<text x="66" y="103" class="small muted">Security Lab</text>
+<path d="M330 48 V118" stroke="#315979" stroke-width="2"/>
+<text x="365" y="70" class="head">Chapter 02 — On-Premises Enterprise Operations</text>
+<text x="365" y="104" class="small muted">Enterprise infrastructure · security telemetry · centralized Splunk ingestion</text>
+<rect x="1340" y="52" width="190" height="56" rx="12" fill="#123a32" stroke="#55d6a0" stroke-width="2"/>
+<text x="1435" y="76" text-anchor="middle" class="tiny greenText">IMPLEMENTATION</text>
+<text x="1435" y="96" text-anchor="middle" class="body" font-weight="700">Completed</text>
+
+<!-- WAN and firewall -->
+<rect x="65" y="170" width="250" height="125" rx="16" class="panel"/>
+<text x="190" y="209" text-anchor="middle" class="subhead">Simulated Internet</text>
+<text x="190" y="240" text-anchor="middle" class="small muted">WAN / lab egress</text>
+<path d="M315 232 H370" class="line"/>
+<rect x="382" y="160" width="480" height="145" rx="16" class="vm"/>
+<text x="410" y="198" class="subhead">MN-FW01 · pfSense CE 2.9.2</text>
+<text x="410" y="228" class="body accent">LAN gateway: 10.10.10.1</text>
+<text x="410" y="256" class="small">Firewall · DHCP · Suricata IDS/IPS · syslog-ng</text>
+<text x="410" y="282" class="tiny muted">pfSense is the network gateway; Zeek does not run on this VM.</text>
+
+<rect x="900" y="160" width="635" height="145" rx="16" class="panel"/>
+<text x="930" y="198" class="subhead">Splunk services on MN-FS01 · 10.10.10.20</text>
+<text x="930" y="232" class="body">Splunk Web: TCP 8000</text>
+<text x="1210" y="232" class="body">UF receiver: TCP 9997</text>
+<text x="930" y="266" class="body">HTTP Event Collector: TCP 8088</text>
+<text x="1210" y="266" class="body">Management API: TCP 8089</text>
+<text x="930" y="290" class="tiny muted">HEC and Universal Forwarder receiver are separate ingestion paths.</text>
+
+<!-- LAN / virtual machines -->
+<rect x="55" y="350" width="1490" height="315" rx="18" fill="#0b1c30" stroke="#28618b" stroke-width="2"/>
+<text x="82" y="392" class="head">MedNova LAN · VMware VMnet2 · 10.10.10.0/24</text>
+<text x="1515" y="392" text-anchor="end" class="small muted">5 virtual machines total · pfSense gateway shown above</text>
+<path d="M620 305 V338 H800 V350" class="line"/>
+<text x="820" y="342" class="tiny muted">LAN interface</text>
+
+<rect x="82" y="425" width="340" height="205" rx="14" class="vm"/>
+<text x="110" y="466" class="subhead">MN-DC01</text>
+<text x="110" y="497" class="body accent">10.10.10.10</text>
+<text x="110" y="533" class="body">Windows Server 2025</text>
+<text x="110" y="565" class="small">Active Directory Domain Services</text>
+<text x="110" y="591" class="small">DNS · Group Policy · Windows logs</text>
+
+<rect x="452" y="425" width="340" height="205" rx="14" class="green"/>
+<text x="480" y="466" class="subhead">MN-FS01</text>
+<text x="480" y="497" class="body greenText">10.10.10.20</text>
+<text x="480" y="533" class="body">Windows Server 2025</text>
+<text x="480" y="565" class="small">Splunk Enterprise 10.6.2.5 · File Server</text>
+<text x="480" y="591" class="small">PostgreSQL 18 · IIS</text>
+
+<rect x="822" y="425" width="340" height="205" rx="14" class="vm"/>
+<text x="850" y="466" class="subhead">MN-CLIENT01</text>
+<text x="850" y="497" class="body accent">10.10.10.100 · DHCP lease observed</text>
+<text x="850" y="533" class="body">Windows 11 Enterprise</text>
+<text x="850" y="565" class="small">Domain-joined workstation</text>
+<text x="850" y="591" class="small">Windows Security · PowerShell · Sysmon</text>
+
+<rect x="1192" y="425" width="325" height="205" rx="14" class="vm"/>
+<text x="1220" y="466" class="subhead">MN-ZEEK01</text>
+<text x="1220" y="497" class="body accent">10.10.10.30</text>
+<text x="1220" y="533" class="body">Ubuntu Server 24.04</text>
+<text x="1220" y="565" class="small">Zeek network sensor</text>
+<text x="1220" y="591" class="small">Splunk Universal Forwarder</text>
+
+<rect x="65" y="690" width="1470" height="286" rx="18" fill="#0b1c30" stroke="#28618b" stroke-width="2"/>
+<text x="92" y="731" class="head">Telemetry collection paths</text>
+<text x="1508" y="731" text-anchor="end" class="small muted">Paths reflect the deployed topology and indexed source metadata.</text>
+
+<rect x="88" y="758" width="340" height="170" rx="14" class="panel"/>
+<text x="112" y="795" class="subhead">Windows endpoint telemetry</text>
+<text x="112" y="830" class="small">MN-DC01 + MN-CLIENT01</text>
+<text x="112" y="861" class="small accent">Universal Forwarder</text>
+<text x="112" y="892" class="small muted">Windows Events / Sysmon → TCP 9997</text>
+
+<rect x="458" y="758" width="340" height="170" rx="14" class="panel"/>
+<text x="482" y="795" class="subhead">Zeek network logs</text>
+<text x="482" y="830" class="small">MN-ZEEK01 · /opt/zeek/logs/current/</text>
+<text x="482" y="861" class="small accent">Universal Forwarder</text>
+<text x="482" y="892" class="small muted">zeek:tsv → TCP 9997</text>
+
+<rect x="828" y="758" width="340" height="170" rx="14" class="panel"/>
+<text x="852" y="795" class="subhead">pfSense + Suricata</text>
+<text x="852" y="830" class="small">System logs + Suricata EVE JSON</text>
+<text x="852" y="861" class="small accent">syslog-ng → HEC</text>
+<text x="852" y="892" class="small muted">HTTP Event Collector → TCP 8088</text>
+
+<rect x="1198" y="758" width="314" height="170" rx="14" class="panel"/>
+<text x="1222" y="795" class="subhead">MN-FS01 local logs</text>
+<text x="1222" y="830" class="small">File Server auditing</text>
+<text x="1222" y="861" class="small">PostgreSQL 18 · IIS W3C</text>
+<text x="1222" y="892" class="small accent">Local Splunk file monitoring</text>
+
+<path d="M258 928 V994 H570" class="line"/>
+<path d="M628 928 V994 H700" class="line"/>
+<path d="M998 928 V994 H900" class="line"/>
+<path d="M1355 928 V994 H1030" class="line"/>
+
+<rect x="350" y="992" width="900" height="112" rx="16" class="green"/>
+<text x="800" y="1034" text-anchor="middle" class="head">Splunk Enterprise · MN-FS01</text>
+<text x="800" y="1067" text-anchor="middle" class="body">7 telemetry indexes: windows · sysmon · pfsense · suricata · zeek · postgresql · web</text>
+<text x="800" y="1090" text-anchor="middle" class="tiny muted">SOC Operations dashboard · 13 panels · centralized search and monitoring</text>
+
+<rect x="65" y="1120" width="1470" height="55" rx="12" fill="#10243c" stroke="#355c7d" stroke-width="1.5"/>
+<text x="88" y="1143" class="tiny muted">Network visibility boundary:</text>
+<text x="270" y="1143" class="tiny">Zeek runs only on MN-ZEEK01 and observes packets delivered to its sensor interface.</text>
+<text x="88" y="1164" class="tiny muted">VMnet2 is not configured as a full traffic mirror; complete east-west visibility is not claimed.</text>
+</svg>
