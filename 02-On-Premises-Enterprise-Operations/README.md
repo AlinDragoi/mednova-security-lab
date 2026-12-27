@@ -18,7 +18,7 @@ The [Architecture documentation](./Architecture/) provides the VM inventory, net
 | `MN-DC01` | Windows Server 2025 | Active Directory Domain Services, DNS, Group Policy | `10.10.10.10` |
 | `MN-FS01` | Windows Server 2025 | Splunk Enterprise 10.6.2.5, File Server, PostgreSQL 18, IIS | `10.10.10.20` |
 | `MN-FW01` | pfSense CE 2.9.2 | Gateway, DHCP, firewall, Suricata, syslog-ng | `10.10.10.1` |
-| `MN-ZEEK01` | Ubuntu Server 24.04 | Dedicated Zeek network sensor, Splunk Universal Forwarder | `10.10.10.30` |
+| `MN-ZEEK01` | Ubuntu Server 24.04 | Zeek 9.0.2 standalone sensor on `ens33`, Splunk Universal Forwarder, ZeekControl recovery | `10.10.10.30` |
 | `MN-CLIENT01` | Windows 11 Enterprise | Domain-joined workstation and endpoint telemetry | `10.10.10.100` (observed DHCP lease) |
 
 Zeek runs only on `MN-ZEEK01`. It is not installed on `MN-FW01`.
@@ -36,7 +36,7 @@ The implementation collects **eight telemetry categories across seven Splunk ind
 | File Server auditing — `MN-FS01` | Local Splunk input on `MN-FS01` | `windows` | Events 4660, 4663, 5140, and 5145 observed |
 | pfSense system logs | pfSense → Splunk UDP input on port 5514 (restricted to `10.10.10.1`) | `pfsense` | `pfsense:syslog` events searchable |
 | Suricata EVE JSON | syslog-ng on `MN-FW01` → Splunk HEC on TCP 8088 | `suricata` | `suricata:json` event types searchable |
-| Zeek protocol logs — `MN-ZEEK01` | Splunk Universal Forwarder monitors `/opt/zeek/logs/current/` → TCP 9997 | `zeek` | `zeek:tsv` parsing validated |
+| Zeek protocol logs — `MN-ZEEK01` | Splunk Universal Forwarder monitors `/opt/zeek/logs/current/*.log` (`followSymlink=true`) → `MN-FS01:9997` | `zeek` | `zeek:tsv`; DNS, connection, SSL, HTTP, Kerberos and other protocol logs indexed |
 | PostgreSQL audit logs — `MN-FS01` | Local Splunk file input monitors PostgreSQL log files | `postgresql` | SQL and authentication activity validated |
 | IIS W3C access logs — `MN-FS01` | Local file monitoring and IIS add-on | `web` | `ms:iis:auto` HTTP events searchable |
 
@@ -56,6 +56,26 @@ Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web
 - IIS W3C access-log ingestion with extracted HTTP fields.
 - Centralized search and SOC monitoring through Splunk Dashboard Studio.
 
+## Zeek operations and validation
+
+MN-ZEEK01 runs Zeek 9.0.2 as a standalone sensor on interface ens33. ZeekControl manages the process. The Zeek process runs as root, and the recovery job is installed in root's crontab.
+
+The verified Universal Forwarder input monitors /opt/zeek/logs/current/*.log with disabled=0 and followSymlink=true, assigning index=zeek and sourcetype=zeek:tsv. The forwarding destination is 10.10.10.20:9997 (MN-FS01). The Linux account splunkfwd is a member of group zeek; read access to conn.log and dns.log was verified.
+
+**Process recovery:** no dedicated Zeek systemd unit is installed. The Ubuntu cron service is active, and root's crontab contains:
+
+~~~cron
+* * * * * /opt/zeek/bin/zeekctl cron >> /var/log/zeekctl-cron.log 2>&1
+~~~
+
+This runs ZeekControl's crash check once per minute and is intended to restart nodes that terminate unexpectedly. The output is appended to /var/log/zeekctl-cron.log. A clean reboot/recovery test has not yet been recorded.
+
+**End-to-end DNS validation (27 December 2026):** a tcpdump capture on ens33 observed DNS traffic involving MN-CLIENT01 (10.10.10.100), MN-FS01 (10.10.10.20), and MN-ZEEK01 (10.10.10.30) to MN-DC01 (10.10.10.10:53). It reported 413 packets captured and zero packets dropped by the tcpdump kernel capture path. Zeek generated dns.log; the Splunk search for that source returned 373 events over the last 30 minutes, with the latest event at 2026-12-27 07:22:11 (Splunk display time).
+
+The capture also showed some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 being reset, while UDP DNS queries and responses succeeded. TCP/53 behavior remains uninvestigated; it does not invalidate the verified UDP DNS pipeline.
+
+**Notification note:** ZeekControl crash-report mail is not configured because /etc/postfix/main.cf is absent. This prevents delivery of mail notifications, but did not prevent Zeek from starting, generating logs, or forwarding telemetry.
+
 ## Evidence, architecture, and reports
 
 - [Evidence screenshots and validation notes](./Evidence/)
@@ -68,7 +88,7 @@ Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web
 
 - The pfSense evidence validates system-log ingestion; it does not demonstrate parsed firewall filter `PASS` / `BLOCK` records.
 - Suricata EVE evidence demonstrates event and alert ingestion. Separate evidence of IPS prevention behavior is not included in the currently published Chapter 02 evidence set.
-- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. Zeek observes traffic delivered to its sensor interface; full east-west visibility is not claimed.
+- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December DNS capture confirms visibility of selected DNS flows delivered to ens33, not full east-west visibility.
 - A Finance write attempt was denied by effective NTFS permissions, but a corresponding Event ID 4656 denial was not observed during that test interval.
 - Splunk is deployed as a single lab instance, not a clustered or high-availability architecture.
 

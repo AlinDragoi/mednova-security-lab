@@ -13,6 +13,21 @@ All eight screenshots below were captured from the running MedNova Splunk instan
 | [07-PostgreSQL-Audit-Telemetry.png](./07-PostgreSQL-Audit-Telemetry.png) | PostgreSQL SQL activity, role/privilege operations, and authentication-failure audit validation |
 | [08-IIS-Web-Server-Telemetry.png](./08-IIS-Web-Server-Telemetry.png) | IIS W3C HTTP requests and extracted response fields |
 
+## Supplemental operational validation — 27 December 2026
+
+The following checks were performed after the original screenshots were captured. They are recorded here as command/query results; **no additional screenshot has been added**, so they should not be mistaken for a new image in the evidence set.
+
+| Check | Observed result |
+|---|---|
+| Zeek process | Zeek 9.0.2 standalone, running on MN-ZEEK01 interface ens33 |
+| Network capture | DNS traffic from MN-CLIENT01 and MN-FS01 to MN-DC01:53; 413 packets captured, 0 tcpdump kernel drops |
+| Zeek log generation | Active conn.log, dns.log, ssl.log, http.log, kerberos.log, and additional protocol logs |
+| Universal Forwarder | Monitors /opt/zeek/logs/current/*.log, follows symlinks, sets index=zeek and sourcetype=zeek:tsv, forwards to 10.10.10.20:9997 |
+| Splunk DNS ingestion | 373 events from /opt/zeek/logs/current/dns.log in a 30-minute search window; latest event 2026-12-27 07:22:11 (Splunk display time) |
+| Recovery mechanism | Root crontab runs zeekctl cron every minute; cron service active. Reboot recovery has not yet been separately tested. |
+
+The capture also showed some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 receiving resets. UDP DNS processing and Splunk ingestion were successful; TCP DNS behavior remains to be investigated.
+
 ## Evidence scope
 
 - The pfSense capture demonstrates system/service messages. It does **not** prove parsed firewall filter PASS/BLOCK coverage.

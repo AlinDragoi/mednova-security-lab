@@ -18,7 +18,7 @@ The SVG is the single source-of-truth architecture diagram for Chapter 02. It is
 | `MN-FS01` | Windows Server 2025 | Splunk Enterprise 10.6.2.5, File Server auditing, PostgreSQL 18, IIS | `10.10.10.20` |
 | `MN-CLIENT01` | Windows 11 Enterprise | Domain-joined workstation and endpoint telemetry | `10.10.10.100` (observed DHCP lease) |
 | `MN-FW01` | pfSense CE 2.9.2 | Lab gateway, DHCP, firewall/system logging, Suricata, syslog-ng | `10.10.10.1` |
-| `MN-ZEEK01` | Ubuntu Server 24.04 | Dedicated Zeek network sensor and Splunk Universal Forwarder | `10.10.10.30` |
+| `MN-ZEEK01` | Ubuntu Server 24.04 | Zeek 9.0.2 standalone sensor on `ens33`, Splunk Universal Forwarder, ZeekControl recovery | `10.10.10.30` |
 
 ## Network and identity baseline
 
@@ -52,7 +52,7 @@ The lab collects **eight telemetry categories across seven Splunk indexes**. Fil
 | Collection / service | Implementation | Port |
 |---|---|---:|
 | Windows and Sysmon telemetry | Splunk Universal Forwarder on the Windows endpoints → Splunk receiver | TCP `9997` |
-| Zeek protocol logs | Splunk Universal Forwarder on `MN-ZEEK01` monitors `/opt/zeek/logs/current/` → Splunk receiver | TCP `9997` |
+| Zeek protocol logs | Splunk Universal Forwarder monitors `/opt/zeek/logs/current/*.log` (`followSymlink=true`), with `index=zeek` and `sourcetype=zeek:tsv` → `MN-FS01` | TCP `9997` |
 | pfSense system logs | `MN-FW01` → source-restricted Splunk UDP input (`acceptFrom=10.10.10.1`) | UDP `5514` |
 | Suricata EVE JSON | syslog-ng on `MN-FW01` → Splunk HTTP Event Collector | TCP `8088` |
 | File Server auditing | Local Splunk input on `MN-FS01` | Local |
@@ -62,6 +62,24 @@ The lab collects **eight telemetry categories across seven Splunk indexes**. Fil
 | Splunk management API | Infrastructure report data collection | TCP `8089` |
 
 Splunk Web is the management interface, not an ingestion endpoint. HEC, the Universal Forwarder receiver, and the UDP syslog input are separate collection paths. The current Splunk input configuration confirms pfSense system logs on UDP `5514` with `acceptFrom=10.10.10.1`; Suricata EVE JSON uses the separate HEC token input on TCP `8088`. PostgreSQL and IIS are local data sources on the same VM that hosts Splunk Enterprise; they are not syslog inputs.
+
+## Zeek lifecycle and operational validation
+
+MN-ZEEK01 runs Zeek 9.0.2 in standalone mode on ens33. ZeekControl manages the process, which runs as root. No separate Zeek systemd unit was present.
+
+The active root crontab runs the ZeekControl recovery check every minute:
+
+~~~cron
+* * * * * /opt/zeek/bin/zeekctl cron >> /var/log/zeekctl-cron.log 2>&1
+~~~
+
+The Ubuntu cron service is active. ZeekControl cron checks for unexpectedly terminated nodes and restarts them; output is written to /var/log/zeekctl-cron.log. Automatic recovery has been configured, but a clean reboot/recovery test has not yet been recorded.
+
+The Universal Forwarder input monitors /opt/zeek/logs/current/*.log with symlink following enabled, maps the events to zeek:tsv in index zeek, and forwards to 10.10.10.20:9997. The splunkfwd account belongs to the zeek group and was verified to read active Zeek log files.
+
+**27 December 2026 validation:** a DNS capture on ens33 observed selected flows from MN-CLIENT01 and MN-FS01 to MN-DC01:53 (413 packets captured; zero tcpdump kernel drops). Zeek generated dns.log, and Splunk returned 373 events for that source in a 30-minute search window, latest at 2026-12-27 07:22:11 (Splunk display time). This validates the DNS collection path, not complete east-west visibility.
+
+Some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 received resets during the capture; UDP DNS succeeded. TCP DNS behavior remains to be checked. ZeekControl crash-report email delivery is unavailable because Postfix configuration (/etc/postfix/main.cf) is absent; this is a notification limitation, not an ingestion failure.
 
 ## SOC monitoring
 
@@ -81,7 +99,7 @@ The interactive dashboard requires `MN-FS01` to be running and Splunk to be reac
 - Splunk is deployed as a **single-instance lab platform**; this is not a distributed indexer cluster or a high-availability deployment.
 - pfSense system-log ingestion is validated. The currently published evidence does not establish complete parsing and searchability of firewall filter `PASS` / `BLOCK` records.
 - Suricata EVE ingestion and alert telemetry are demonstrated by the published screenshot. Separate IPS prevention evidence is not part of the current Chapter 02 evidence set.
-- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. Zeek visibility is limited to packets delivered to its sensor interface; the project does not claim full east-west traffic visibility.
+- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December capture confirms selected DNS visibility on ens33, but does not establish full east-west traffic visibility.
 - Zeek is installed only on `MN-ZEEK01`; pfSense hosts the firewall, Suricata, and syslog-ng roles.
 
 ## Repository reproducibility boundary

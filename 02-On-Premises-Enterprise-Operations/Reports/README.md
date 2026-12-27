@@ -2,6 +2,14 @@
 
 This directory contains two generated HTML reports for **MedNova Chapter 02 — On-Premises Enterprise Operations**.
 
+## Snapshot freshness
+
+Both HTML files are point-in-time snapshots, not live reports.
+
+- **Infrastructure report:** the checked-in file was generated at 2026-12-27 04:38:10. It records Splunk KV Store status as failed. The KV Store was subsequently repaired during lab work, so that field is stale. Regenerate this report through its existing generator after the current environment checks; do not edit the embedded HTML status manually.
+- **SOC dashboard snapshot:** the checked-in file was generated at 2026-12-27 04:48:21 and records 389,452 events, 7 active indexes, 5 monitored hosts, and 8 telemetry categories. It predates the Zeek recovery and the later DNS ingestion validation on 27 December. Regenerate it from the current dashboard before treating those figures as current.
+
+
 ## 01. Enterprise Infrastructure, Active Directory & Group Policy
 
 **Report:** [MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html](./MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html)
