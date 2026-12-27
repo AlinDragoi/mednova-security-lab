@@ -99,9 +99,9 @@
 
 <rect x="828" y="758" width="340" height="170" rx="14" class="panel"/>
 <text x="852" y="795" class="subhead">pfSense + Suricata</text>
-<text x="852" y="830" class="small">System logs + Suricata EVE JSON</text>
-<text x="852" y="861" class="small accent">syslog-ng → HEC</text>
-<text x="852" y="892" class="small muted">HTTP Event Collector → TCP 8088</text>
+<text x="852" y="830" class="small">pfSense: UDP 5514 · source restricted</text>
+<text x="852" y="861" class="small accent">Suricata EVE: syslog-ng → HEC</text>
+<text x="852" y="892" class="small muted">UDP 5514 · HEC TCP 8088</text>
 
 <rect x="1198" y="758" width="314" height="170" rx="14" class="panel"/>
 <text x="1222" y="795" class="subhead">MN-FS01 local logs</text>
