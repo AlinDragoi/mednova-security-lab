@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06111d"/><stop offset="1" stop-color="#0b2031"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#112c41"/><stop offset="1" stop-color="#0a1a29"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39baff"/></marker>
+ <marker id="gr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#42d7a2"/></marker>
+ <style>
+ text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#edf6ff}.muted{fill:#9db6c9}.cyan{fill:#69d2ff}.green{fill:#69e0b5}
+ .panel{fill:#091927;stroke:#24536f;stroke-width:2}.head{fill:#102b40;stroke:#2d6688;stroke-width:1.5}
+ .node{fill:#0c1e2d;stroke:#2c789f;stroke-width:2}.siem{fill:#0d302f;stroke:#3dd2a1;stroke-width:2.5}
+ .title{font-size:34px;font-weight:750}.section{font-size:24px;font-weight:730}.label{font-size:21px;font-weight:700}.body{font-size:18px}.small{font-size:16px}
+ </style>
+</defs>
+<rect width="1800" height="1120" fill="url(#bg)"/>
+<rect x="28" y="24" width="1744" height="100" rx="18" fill="url(#panel)" stroke="#2b6587" stroke-width="2"/>
+<circle cx="82" cy="74" r="30" fill="#0b2d43" stroke="#36c2ff" stroke-width="3"/><path d="M82 53V95M61 74H103" stroke="#55cfff" stroke-width="7" stroke-linecap="round"/>
+<text x="132" y="68" class="title">MedNova Systems</text><text x="133" y="96" class="small muted" letter-spacing="2">SECURITY LAB</text>
+<path d="M390 42V105" stroke="#315b77" stroke-width="2"/>
+<text x="430" y="58" class="cyan" font-size="18" font-weight="750" letter-spacing="2">CHAPTER 02</text>
+<text x="430" y="96" class="title">On-Premises Enterprise Operations</text>
+<rect x="1448" y="52" width="275" height="42" rx="21" fill="#102b40" stroke="#28658b"/><text x="1585" y="79" text-anchor="middle" class="small" font-weight="700">VMware Workstation · VMnet2</text>
+
+<rect x="28" y="148" width="1744" height="580" rx="18" class="panel"/>
+<rect x="28" y="148" width="1744" height="54" rx="18" class="head"/>
+<text x="56" y="184" class="section">Deployed lab architecture</text>
+<text x="1738" y="183" text-anchor="end" class="small muted">10.10.10.0/24 · mednova.test</text>
+<rect x="64" y="224" width="1672" height="50" rx="12" fill="#0c2538" stroke="#2c6e94" stroke-width="1.5"/>
+<text x="96" y="256" class="body" font-weight="700">VMware Workstation</text>
+<text x="555" y="256" class="body cyan">VMnet2 · 10.10.10.0/24</text>
+<text x="1120" y="256" class="body cyan">Active Directory domain · mednova.test</text>
+
+<g>
+ <rect x="64" y="318" width="310" height="220" rx="15" class="node"/>
+ <text x="88" y="354" class="label">MN-DC01</text><text x="88" y="391" class="cyan body">10.10.10.10</text>
+ <text x="88" y="427" class="small muted">Windows Server 2025</text><text x="88" y="462" class="body">AD DS · DNS · GPO</text>
+ <text x="88" y="505" class="small green" font-weight="700">IDENTITY &amp; POLICY</text>
+
+ <rect x="405" y="318" width="310" height="220" rx="15" class="node"/>
+ <text x="429" y="354" class="label">MN-CLIENT01</text><text x="429" y="391" class="cyan body">10.10.10.100 · DHCP</text>
+ <text x="429" y="427" class="small muted">Windows 11 Enterprise</text><text x="429" y="462" class="body">Windows Security · Sysmon</text>
+ <text x="429" y="488" class="body">PowerShell telemetry</text>
+ <text x="429" y="516" class="small green" font-weight="700">ENDPOINT</text>
+
+ <rect x="746" y="318" width="310" height="220" rx="15" class="siem"/>
+ <text x="770" y="354" class="label">MN-FS01</text><text x="770" y="391" class="cyan body">10.10.10.20</text>
+ <text x="770" y="427" class="small muted">Windows Server 2025</text><text x="770" y="462" class="body">Splunk Enterprise 10.6.2.5</text>
+ <text x="770" y="488" class="body">File Server · PostgreSQL · IIS</text>
+ <text x="770" y="516" class="small green" font-weight="700">CENTRAL SIEM &amp; APP SERVICES</text>
+
+ <rect x="1087" y="318" width="310" height="220" rx="15" class="node"/>
+ <text x="1111" y="354" class="label">MN-FW01</text><text x="1111" y="391" class="cyan body">10.10.10.1</text>
+ <text x="1111" y="427" class="small muted">pfSense CE 2.9.2</text><text x="1111" y="462" class="body">Gateway · DHCP · Suricata IDS</text>
+ <text x="1111" y="488" class="body">syslog-ng forwarding</text>
+ <text x="1111" y="516" class="small green" font-weight="700">NETWORK SECURITY</text>
+
+ <rect x="1428" y="318" width="308" height="220" rx="15" class="node"/>
+ <text x="1452" y="354" class="label">MN-ZEEK01</text><text x="1452" y="391" class="cyan body">10.10.10.30</text>
+ <text x="1452" y="427" class="small muted">Ubuntu Server 24.04</text><text x="1452" y="462" class="body">Zeek network metadata</text>
+ <text x="1452" y="488" class="body">Splunk Universal Forwarder</text>
+ <text x="1452" y="516" class="small green" font-weight="700">NETWORK VISIBILITY</text>
+</g>
+<g stroke="#39baff" stroke-width="3" fill="none" marker-end="url(#arr)">
+ <path d="M219 538V585H900V630"/><path d="M560 538V585"/><path d="M901 538V630"/>
+ <path d="M1242 538V585"/><path d="M1582 538V585"/>
+</g>
+<rect x="250" y="630" width="1300" height="70" rx="14" class="siem"/>
+<text x="900" y="660" text-anchor="middle" class="section green">CENTRALIZED TELEMETRY INGESTION</text>
+<text x="900" y="686" text-anchor="middle" class="body">Splunk Enterprise on MN-FS01 · HEC · Universal Forwarder · syslog-ng · local inputs</text>
+
+<rect x="28" y="752" width="870" height="338" rx="18" class="panel"/>
+<rect x="28" y="752" width="870" height="52" rx="18" class="head"/><text x="56" y="787" class="section">Telemetry coverage · 8 categories / 7 indexes</text>
+<g class="small">
+ <text x="58" y="842">Windows Endpoint</text><text x="475" y="842" class="cyan">windows</text>
+ <text x="58" y="872">Sysmon Endpoint</text><text x="475" y="872" class="cyan">sysmon</text>
+ <text x="58" y="902">File Server Auditing</text><text x="475" y="902" class="cyan">windows</text>
+ <text x="58" y="932">pfSense System / Firewall Logs</text><text x="475" y="932" class="cyan">pfsense</text>
+ <text x="58" y="962">Suricata IDS · EVE JSON</text><text x="475" y="962" class="cyan">suricata</text>
+ <text x="58" y="992">Zeek Network Metadata</text><text x="475" y="992" class="cyan">zeek</text>
+ <text x="510" y="842">PostgreSQL Audit Logs</text><text x="820" y="842" text-anchor="end" class="cyan">postgresql</text>
+ <text x="510" y="872">IIS W3C Access Logs</text><text x="820" y="872" text-anchor="end" class="cyan">web</text>
+</g>
+<text x="58" y="1050" class="small muted">File Server Auditing shares the windows index.</text>
+<text x="58" y="1075" class="small muted">Therefore, 8 telemetry categories map to 7 indexes.</text>
+
+<rect x="920" y="752" width="852" height="338" rx="18" class="panel"/>
+<rect x="920" y="752" width="852" height="52" rx="18" class="head"/><text x="948" y="787" class="section">SOC operations &amp; collection paths</text>
+<g>
+ <rect x="950" y="824" width="175" height="82" rx="12" fill="#102b40" stroke="#2d6887"/><text x="1037" y="860" text-anchor="middle" class="cyan" font-size="32" font-weight="800">7</text><text x="1037" y="885" text-anchor="middle" class="small">Active indexes</text>
+ <rect x="1140" y="824" width="175" height="82" rx="12" fill="#102b40" stroke="#2d6887"/><text x="1227" y="860" text-anchor="middle" class="cyan" font-size="32" font-weight="800">5</text><text x="1227" y="885" text-anchor="middle" class="small">Monitored hosts</text>
+ <rect x="1330" y="824" width="175" height="82" rx="12" fill="#102b40" stroke="#2d6887"/><text x="1417" y="860" text-anchor="middle" class="cyan" font-size="32" font-weight="800">8</text><text x="1417" y="885" text-anchor="middle" class="small">Telemetry categories</text>
+ <rect x="1520" y="824" width="220" height="82" rx="12" fill="#102b40" stroke="#2d6887"/><text x="1630" y="860" text-anchor="middle" class="cyan" font-size="32" font-weight="800">13</text><text x="1630" y="885" text-anchor="middle" class="small">Dashboard panels</text>
+</g>
+<text x="950" y="946" class="body">Universal Forwarder → TCP 9997</text>
+<text x="950" y="978" class="body">HTTP Event Collector (HEC) → TCP 8088</text>
+<text x="950" y="1010" class="body">Splunk Web → TCP 8000</text>
+<text x="950" y="1057" class="small muted">Single-instance lab deployment · not an HA cluster</text>
+<path d="M28 1104H1772" stroke="#294a62" stroke-width="2"/>
+</svg>
