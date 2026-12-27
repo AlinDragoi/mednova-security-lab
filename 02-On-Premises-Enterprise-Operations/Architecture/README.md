@@ -6,11 +6,11 @@ This directory documents the implemented MedNova on-premises environment, its fi
 
 ## Architecture diagram
 
-![MedNova Chapter 02 — On-Premises Enterprise Architecture](./MedNova-Chapter-02-Architecture.svg)
+![MedNova On-Premises SOC Architecture](./MedNova%20On-Premises%20SOC%20Architecture.png)
 
-[Open the full-size architecture diagram](./MedNova-Chapter-02-Architecture.svg)
+[Open the original architecture diagram](./MedNova%20On-Premises%20SOC%20Architecture.png)
 
-The diagram is an implementation view of the current lab. It does not represent a distributed Splunk deployment, a high-availability cluster, or network traffic that the Zeek sensor does not receive.
+The PNG above is the project's **single source-of-truth architecture diagram** for Chapter 02. This README provides supporting implementation notes; it does not define a separate or alternative topology.
 
 ## Virtual machine inventory
 
@@ -71,7 +71,7 @@ The **MedNova SOC Operations Overview** dashboard contains **13 panels** and pro
 - File Server auditing.
 - PostgreSQL, IIS, and Zeek activity.
 
-The architecture diagram records the dashboard coverage at the time it was documented. The interactive dashboard requires `MN-FS01` to be running and Splunk to be reachable with valid access.
+The interactive dashboard requires `MN-FS01` to be running and Splunk to be reachable with valid access.
 
 ## Design boundaries and validation notes
 

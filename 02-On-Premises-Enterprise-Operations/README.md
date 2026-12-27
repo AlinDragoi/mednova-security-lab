@@ -7,9 +7,9 @@
 
 ## Architecture
 
-![MedNova Chapter 02 — On-Premises Enterprise Architecture](./Architecture/MedNova-Chapter-02-Architecture.svg)
+![MedNova On-Premises SOC Architecture](./Architecture/MedNova%20On-Premises%20SOC%20Architecture.png)
 
-See the [Architecture documentation](./Architecture/) for the deployed topology, VM inventory, network baseline, telemetry mapping, collection paths, and design boundaries.
+The [Architecture documentation](./Architecture/) provides the VM inventory, network baseline, telemetry mapping, collection paths, and design boundaries. The PNG above is the single architecture diagram for this chapter.
 
 | System | Role | Address |
 |---|---|---|
@@ -52,7 +52,7 @@ Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web
 ## Evidence, architecture, and reports
 
 - [Evidence screenshots and validation notes](./Evidence/)
-- [Architecture documentation and diagram](./Architecture/)
+- [Architecture documentation and original diagram](./Architecture/)
 - [Enterprise Infrastructure, AD & GPO Report](./Reports/MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html)
 - [SOC Operations Dashboard Snapshot](./Reports/MedNova-Ch02-SOC-Operations-Dashboard-Snapshot.html)
 - [Reports directory documentation](./Reports/)
