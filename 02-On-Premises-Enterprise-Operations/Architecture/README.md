@@ -81,6 +81,12 @@ The Universal Forwarder input monitors /opt/zeek/logs/current/*.log with symlink
 
 Some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 received resets during the capture; UDP DNS succeeded. TCP DNS behavior remains to be checked. ZeekControl crash-report email delivery is unavailable because Postfix configuration (/etc/postfix/main.cf) is absent; this is a notification limitation, not an ingestion failure.
 
+## Suricata prevention validation — Legacy Mode
+
+A controlled HTTP URI test triggered the custom Suricata rule `SID 9900001` on `MN-FW01`. With the interface operating in **Legacy Mode**, pfSense added source `10.10.10.100` to its blocked-host table. Subsequent source traffic was blocked by the pfSense firewall, and corresponding filterlog events were visible in Splunk. This validates automated host-level blocking and subsequent firewall enforcement; it is not Inline IPS packet-level drop evidence.
+
+See the [five-step Suricata Legacy Mode evidence sequence](../Evidence/README.md#controlled-suricata-prevention-test--legacy-mode).
+
 ## SOC monitoring
 
 The **MedNova SOC Operations Overview** dashboard contains **13 panels** and provides operational views for:
@@ -98,7 +104,7 @@ The interactive dashboard requires `MN-FS01` to be running and Splunk to be reac
 
 - Splunk is deployed as a **single-instance lab platform**; this is not a distributed indexer cluster or a high-availability deployment.
 - pfSense system-log ingestion is validated. The currently published evidence does not establish complete parsing and searchability of firewall filter `PASS` / `BLOCK` records.
-- Suricata EVE ingestion and alert telemetry are demonstrated by the published screenshot. Separate IPS prevention evidence is not part of the current Chapter 02 evidence set.
+- Suricata EVE ingestion and alert telemetry are demonstrated by the telemetry screenshot. Supplemental controlled-test evidence demonstrates Suricata-triggered host blocking in pfSense Legacy Mode and subsequent firewall enforcement. Inline IPS packet-level dropping is not claimed.
 - VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December capture confirms selected DNS visibility on ens33, but does not establish full east-west traffic visibility.
 - Zeek is installed only on `MN-ZEEK01`; pfSense hosts the firewall, Suricata, and syslog-ng roles.
 
