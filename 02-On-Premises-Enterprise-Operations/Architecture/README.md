@@ -53,14 +53,15 @@ The lab collects **eight telemetry categories across seven Splunk indexes**. Fil
 |---|---|---:|
 | Windows and Sysmon telemetry | Splunk Universal Forwarder on the Windows endpoints → Splunk receiver | TCP `9997` |
 | Zeek protocol logs | Splunk Universal Forwarder on `MN-ZEEK01` monitors `/opt/zeek/logs/current/` → Splunk receiver | TCP `9997` |
-| pfSense and Suricata telemetry | syslog-ng on `MN-FW01` → Splunk HTTP Event Collector | TCP `8088` |
+| pfSense system logs | `MN-FW01` → source-restricted Splunk UDP input (`acceptFrom=10.10.10.1`) | UDP `5514` |
+| Suricata EVE JSON | syslog-ng on `MN-FW01` → Splunk HTTP Event Collector | TCP `8088` |
 | File Server auditing | Local Splunk input on `MN-FS01` | Local |
 | PostgreSQL audit logs | Local Splunk file monitoring on `MN-FS01` | Local |
 | IIS W3C logs | Local file monitoring and IIS add-on on `MN-FS01` | Local |
 | Splunk Web | Search, dashboards, and administration interface | TCP `8000` |
 | Splunk management API | Infrastructure report data collection | TCP `8089` |
 
-Splunk Web is the management interface, not an ingestion endpoint. HEC and the Universal Forwarder receiver are separate collection paths. PostgreSQL and IIS are local data sources on the same VM that hosts Splunk Enterprise; they are not described as syslog inputs.
+Splunk Web is the management interface, not an ingestion endpoint. HEC, the Universal Forwarder receiver, and the UDP syslog input are separate collection paths. The current Splunk input configuration confirms pfSense system logs on UDP `5514` with `acceptFrom=10.10.10.1`; Suricata EVE JSON uses the separate HEC token input on TCP `8088`. PostgreSQL and IIS are local data sources on the same VM that hosts Splunk Enterprise; they are not syslog inputs.
 
 ## SOC monitoring
 
