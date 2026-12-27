@@ -110,10 +110,10 @@
 <text x="1222" y="861" class="small">PostgreSQL 18 · IIS W3C</text>
 <text x="1222" y="892" class="small accent">Local Splunk file monitoring</text>
 
-<path d="M258 928 V994 H570" class="line"/>
-<path d="M628 928 V994 H700" class="line"/>
-<path d="M998 928 V994 H900" class="line"/>
-<path d="M1355 928 V994 H1030" class="line"/>
+<path d="M258 928 V986 H570 V992" class="line"/>
+<path d="M628 928 V992" class="line"/>
+<path d="M998 928 V992" class="line"/>
+<path d="M1355 928 V986 H1030 V992" class="line"/>
 
 <rect x="350" y="992" width="900" height="112" rx="16" class="green"/>
 <text x="800" y="1034" text-anchor="middle" class="head">Splunk Enterprise · MN-FS01</text>
