@@ -51,6 +51,7 @@ Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web
 - File Server SMB/NTFS permissions and auditing.
 - pfSense system-log ingestion through a source-restricted UDP input on port `5514`.
 - Suricata EVE JSON ingestion through syslog-ng and Splunk HEC.
+- Controlled Suricata Legacy Mode host-blocking test, with subsequent pfSense firewall enforcement and Splunk event visibility.
 - Dedicated Zeek network sensor on Ubuntu Server 24.04, with log collection through Splunk Universal Forwarder.
 - PostgreSQL connection, SQL statement, privilege, and authentication logging.
 - IIS W3C access-log ingestion with extracted HTTP fields.
@@ -76,6 +77,22 @@ The capture also showed some TCP/53 connection attempts from MN-ZEEK01 to MN-DC0
 
 **Notification note:** ZeekControl crash-report mail is not configured because /etc/postfix/main.cf is absent. This prevents delivery of mail notifications, but did not prevent Zeek from starting, generating logs, or forwarding telemetry.
 
+## Suricata prevention validation — Legacy Mode
+
+A controlled HTTP URI test was executed on the LAN Suricata interface on `MN-FW01` in **Legacy Mode** (not Inline IPS). The custom rule with SID `9900001` matched a request originating from `MN-CLIENT01` (`10.10.10.100`) to `100.20.100.155:80`. Suricata generated the alert; pfSense then added the source host to its Legacy Mode blocked-host table. Subsequent traffic from that source was blocked by the pfSense firewall, and associated firewall events were searchable in Splunk.
+
+This validates **automated source-host blocking and subsequent firewall enforcement**. It does not demonstrate packet-level inline dropping by Suricata. The evidence is explicitly labelled Legacy Mode to avoid overstating the implementation.
+
+| Evidence | Validation |
+|---|---|
+| `101-custom-drop-rule.png` | Custom Suricata HTTP URI drop rule (SID `9900001`) |
+| `102-suricata-detection.png` | Matching Suricata alert for the controlled HTTP request |
+| `103-automated-host-blocking.png` | `10.10.10.100` added to pfSense blocked hosts in Legacy Mode |
+| `104-endpoint-connectivity-impact.png` | Subsequent TCP/80 connectivity test failed after source-host blocking |
+| `105-splunk-firewall-block-events.png` | pfSense firewall block events searchable in Splunk; the displayed `source.ip` aggregation still needs extraction refinement because some values are not IP addresses |
+
+The triggering alert and later firewall enforcement are separate stages in Legacy Mode: the source is added to a firewall block table after the detection; this is not equivalent to an inline IPS dropping the triggering packet in the forwarding path.
+
 ## Evidence, architecture, and reports
 
 - [Evidence screenshots and validation notes](./Evidence/)
@@ -87,7 +104,7 @@ The capture also showed some TCP/53 connection attempts from MN-ZEEK01 to MN-DC0
 ## Known limitations and validation boundaries
 
 - The pfSense evidence validates system-log ingestion; it does not demonstrate parsed firewall filter `PASS` / `BLOCK` records.
-- Suricata EVE evidence demonstrates event and alert ingestion. Separate evidence of IPS prevention behavior is not included in the currently published Chapter 02 evidence set.
+- Suricata EVE evidence demonstrates event and alert ingestion. Supplemental evidence `101–105` demonstrates automated source-host blocking in pfSense Suricata Legacy Mode and subsequent firewall enforcement. Inline IPS packet-drop behavior is not claimed.
 - VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December DNS capture confirms visibility of selected DNS flows delivered to ens33, not full east-west visibility.
 - A Finance write attempt was denied by effective NTFS permissions, but a corresponding Event ID 4656 denial was not observed during that test interval.
 - Splunk is deployed as a single lab instance, not a clustered or high-availability architecture.
