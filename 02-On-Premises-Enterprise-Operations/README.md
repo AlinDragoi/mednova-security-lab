@@ -35,7 +35,7 @@ The collection paths are not all the same: Windows and Zeek use the Universal Fo
 
 ## Suricata test
 
-The published controlled blocking demonstration is a **Legacy Mode** test. The evidence shows the custom DROP rule, the matching Suricata alert, the host listed as blocked, a failed TCP/80 connectivity check and Splunk events with a `blocked` action. The alert and host-block entry share the same SID and timestamp.
+The published controlled blocking demonstration is a **Legacy Mode** test. The evidence shows the custom DROP rule, the matching Suricata alert, the host listed as blocked and a failed TCP/80 connectivity check. The alert and host-block entry share the same SID and timestamp.
 
 This documents the specific test performed in the lab; it is not a claim that every traffic type or every network path is covered by IPS.
 
