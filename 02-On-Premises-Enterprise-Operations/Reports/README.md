@@ -1,33 +1,31 @@
 # Chapter 02 — Technical Reports
 
-This directory contains the two technical reports produced for **MedNova Chapter 02 — On-Premises Enterprise Operations**.
-
-Together, they document the deployed infrastructure, Active Directory configuration, and security telemetry collected by the MedNova SOC lab.
-
----
+This directory contains two generated HTML reports for **MedNova Chapter 02 — On-Premises Enterprise Operations**.
 
 ## 01. Enterprise Infrastructure, Active Directory & Group Policy
 
 **Report:** [MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html](./MedNova-Ch02-Enterprise-Infrastructure-AD-GPO-Report.html)
 
-A technical inventory of the MedNova on-premises environment, covering:
+This report is a generated point-in-time snapshot. At generation time, it collects live information from `MN-DC01` and queries the Splunk management API on `MN-FS01`.
 
-- **System inventory** — Windows Server and Windows endpoint roles.
-- **Active Directory** — Domain and forest information, users, groups, computer accounts, and organizational units.
-- **Group Policy** — Configured Group Policy Objects (GPOs) and DNS zone inventory.
-- **Virtual infrastructure** — VMware networking and infrastructure configuration.
-- **Splunk Enterprise** — Server health, version information, index inventory, and telemetry coverage.
-- **Data collection** — Collection status and data provenance, distinguishing live-collected information from documented configuration.
+It includes:
+- Active Directory domain and forest information.
+- Users, groups, computer accounts, and organizational units.
+- Group Policy Object inventory.
+- DNS zone inventory.
+- Documented five-VM and network baseline.
+- Splunk server health/status, index inventory, and telemetry coverage.
+- Dashboard panel inventory and collection status.
 
-The report is generated from **MN-DC01** and queries Splunk Enterprise on **MN-FS01**. Live-collected values represent a point-in-time snapshot, while documented infrastructure details are identified separately.
+The report distinguishes information collected live from the documented infrastructure baseline. Its data is not refreshed merely by opening the saved HTML file.
 
----
+**Scope note:** the Chapter 01 [GPMC Resultant Set of Policy report](../../01-AD-Endpoint-Security/Reports/MedNova-GPO-Report.html) is a separate computer-policy report for `MN-CLIENT01`. It shows applied policy for that workstation; it is not a full domain-wide AD inventory.
 
 ## 02. SOC Operations Dashboard Snapshot
 
 **Report:** [MedNova-Ch02-SOC-Operations-Dashboard-Snapshot.html](./MedNova-Ch02-SOC-Operations-Dashboard-Snapshot.html)
 
-A standalone HTML presentation of the MedNova SOC monitoring dashboard, bringing the main operational views into one report.
+A standalone HTML snapshot of the MedNova SOC monitoring dashboard, bringing the main operational views into one report.
 
 ### Monitoring coverage
 
@@ -40,32 +38,14 @@ A standalone HTML presentation of the MedNova SOC monitoring dashboard, bringing
 | File Server auditing | File access and auditing activity |
 | Infrastructure & applications | PostgreSQL, IIS, and Zeek telemetry |
 
-### Telemetry coverage
-
-The snapshot presents **8 telemetry categories across 7 Splunk indexes**.
-
-File Server Auditing shares the `windows` index. Therefore, the number of telemetry categories is higher than the number of indexes.
+The snapshot presents eight telemetry categories across seven Splunk indexes. File Server Auditing shares the `windows` index.
 
 ### Standalone report
 
-The HTML report is self-contained, with its displayed data embedded directly in the file.
+The HTML report is self-contained, with its displayed data embedded directly in the file. It can be opened in a modern web browser without a Splunk account or a running MedNova lab.
 
-It can be opened in a modern web browser without:
-- A Splunk account.
-- A running MedNova lab.
-- A connection to the internal environment.
-- Additional applications or external resources.
-
-**Note:** This is a static dashboard snapshot, not a live Splunk dashboard.
-
----
+**Note:** this is a static dashboard snapshot, not a live Splunk dashboard. Event counts, timestamps, index coverage, and other collected values reflect the state of the environment when the report was generated.
 
 ## Viewing the Reports
 
-Download either HTML file and open it in a modern web browser. No additional software is required.
-
-## Scope & Data Interpretation
-
-MedNova Chapter 02 is a controlled, virtualized enterprise lab focused on on-premises infrastructure operations and centralized security telemetry ingestion.
-
-Event counts, timestamps, index coverage, and other collected values reflect the state of the environment at the time each report was generated. These values may change when the reports are regenerated after additional lab activity.
+Open either HTML file in a modern web browser. No additional software is required.
