@@ -13,6 +13,8 @@ The Infrastructure Report contains two independently collected Splunk event tota
 
 The Infrastructure Report also displays a counter named **“MedNova telemetry groups”** with value **108**. The report and the chapter documentation do not define that unit. It is not the same documented metric as the **eight telemetry categories**; do not compare or substitute the two values.
 
+**Generation-source boundary:** the repository contains the generated HTML outputs but no report collector/generator source. The Infrastructure Report's display-only punctuation encoding was corrected in the checked-in snapshot; the underlying generator cannot be corrected from this repository. A future regeneration should preserve UTF-8/HTML entity encoding and then refresh this metadata from the newly generated files.
+
 ## 01. Enterprise Infrastructure & Telemetry Report
 
 **Report:** [MedNova-Enterprise-Infrastructure-Report.html](./MedNova-Enterprise-Infrastructure-Report.html)
