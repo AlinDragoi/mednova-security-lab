@@ -34,13 +34,13 @@ The implementation collects **eight telemetry categories across seven Splunk ind
 | Windows Security and PowerShell — `MN-DC01` / `MN-CLIENT01` | Splunk Universal Forwarder → TCP 9997 | `windows` | Events searchable |
 | Sysmon — Windows endpoints | Splunk Universal Forwarder → TCP 9997 | `sysmon` | Process, network, file, and registry events |
 | File Server auditing — `MN-FS01` | Local Splunk input on `MN-FS01` | `windows` | Events 4660, 4663, 5140, and 5145 observed |
-| pfSense system logs | syslog-ng → Splunk HEC | `pfsense` | `pfsense:syslog` events searchable |
-| Suricata EVE JSON | syslog-ng → Splunk HEC | `suricata` | `suricata:json` event types searchable |
+| pfSense system logs | pfSense → Splunk UDP input on port 5514 (restricted to `10.10.10.1`) | `pfsense` | `pfsense:syslog` events searchable |
+| Suricata EVE JSON | syslog-ng on `MN-FW01` → Splunk HEC on TCP 8088 | `suricata` | `suricata:json` event types searchable |
 | Zeek protocol logs — `MN-ZEEK01` | Splunk Universal Forwarder monitors `/opt/zeek/logs/current/` → TCP 9997 | `zeek` | `zeek:tsv` parsing validated |
 | PostgreSQL audit logs — `MN-FS01` | Local Splunk file input monitors PostgreSQL log files | `postgresql` | SQL and authentication activity validated |
 | IIS W3C access logs — `MN-FS01` | Local file monitoring and IIS add-on | `web` | `ms:iis:auto` HTTP events searchable |
 
-**Ingestion distinction:** the Universal Forwarder is used for Windows and Zeek telemetry. pfSense and Suricata use the syslog-ng / HEC path. PostgreSQL, File Server auditing, and IIS are collected locally on `MN-FS01`; they are not documented as syslog inputs.
+**Ingestion distinction:** the Universal Forwarder is used for Windows and Zeek telemetry. pfSense system logs arrive directly at the Splunk UDP input on port `5514`, restricted to `10.10.10.1`. Suricata EVE JSON follows the separate syslog-ng → HEC path. PostgreSQL, File Server auditing, and IIS are collected locally by Splunk Enterprise on `MN-FS01`; they are not documented as syslog inputs.
 
 Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web TCP `8000`, the Universal Forwarder receiver TCP `9997`, HTTP Event Collector (HEC) TCP `8088`, and the Splunk management API TCP `8089`.
 
@@ -49,7 +49,8 @@ Splunk Enterprise runs on `MN-FS01`. The configured service ports are Splunk Web
 - Active Directory domain, DNS, Group Policy, and Windows endpoint telemetry.
 - Windows Security, PowerShell, and Sysmon event collection.
 - File Server SMB/NTFS permissions and auditing.
-- pfSense system-log collection and Suricata EVE JSON ingestion through syslog-ng and HEC.
+- pfSense system-log ingestion through a source-restricted UDP input on port `5514`.
+- Suricata EVE JSON ingestion through syslog-ng and Splunk HEC.
 - Dedicated Zeek network sensor on Ubuntu Server 24.04, with log collection through Splunk Universal Forwarder.
 - PostgreSQL connection, SQL statement, privilege, and authentication logging.
 - IIS W3C access-log ingestion with extracted HTTP fields.
