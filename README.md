@@ -1,45 +1,37 @@
 # MedNova Systems — Enterprise Cybersecurity Lab
 
-A hands-on enterprise cybersecurity environment built incrementally and validated through implementation, telemetry, and controlled testing.
+MedNova is a hands-on lab for building and validating a small enterprise security environment. The work is organized into chapters so the infrastructure, telemetry and security controls can be followed from setup through testing.
 
-## Project Progress
+## Project progress
 
 | Chapter | Focus | Status |
 |---|---|---|
-| 01 | Identity & Endpoint Security | Completed |
-| 02 | On-Premises Enterprise Operations | Completed |
-| 03 | Hybrid Cloud Security Ecosystem | In Progress |
+| 01 | Identity & Endpoint Security | Complete |
+| 02 | On-Premises Enterprise Operations | Complete |
+| 03 | Hybrid Cloud Security Ecosystem | In progress — not published in this repository yet |
 
-The project roadmap remains open and will evolve as implementation priorities are refined.
+## What's in the lab
 
-## Implemented Environment
+**Chapter 01 — Identity & Endpoint Security**  
+Windows Server 2025 provides Active Directory Domain Services and DNS. The chapter covers the domain structure, Group Policy, a domain-joined Windows 11 workstation and its endpoint firewall policy. [View Chapter 01](./01-AD-Endpoint-Security/).
 
-### Chapter 01 — Identity & Endpoint Security
-- Windows Server 2025 Active Directory Domain Services and DNS.
-- Domain structure, users, security groups, Group Policy, and a domain-joined Windows 11 endpoint.
-- [Chapter 01 documentation](./01-AD-Endpoint-Security/)
+**Chapter 02 — On-Premises Enterprise Operations**  
+A five-VM environment built in VMware Workstation brings together Windows endpoints, pfSense, Suricata, Zeek, PostgreSQL, IIS and Splunk Enterprise. Security and operational events from these systems are centralized for search and SOC monitoring. [View Chapter 02](./02-On-Premises-Enterprise-Operations/).
 
-### Chapter 02 — On-Premises Enterprise Operations
-- Five-VM on-premises environment using VMware Workstation and VMware VMnet2.
-- Splunk Enterprise centralized ingestion from Windows, Sysmon, File Server auditing, pfSense, Suricata, Zeek, PostgreSQL, and IIS.
-- pfSense CE gateway, Suricata IDS/IPS, dedicated Ubuntu-based Zeek sensor, and PostgreSQL auditing.
-- [Chapter 02 documentation](./02-On-Premises-Enterprise-Operations/)
+## Technology in use
 
-## Current Technology Scope
-
-- **Identity:** Active Directory Domain Services, DNS, Group Policy; hybrid identity and Microsoft Entra security are part of Chapter 03.
+- **Identity and endpoints:** Active Directory, DNS, Group Policy, Windows Event Logs, Sysmon and Microsoft Defender.
+- **Network monitoring:** pfSense, Suricata and Zeek.
 - **SIEM:** Splunk Enterprise.
-- **Endpoint telemetry:** Windows Event Logs, Sysmon, Microsoft Defender.
-- **Network security:** pfSense, Suricata, Zeek.
-- **Data and web services:** PostgreSQL, Microsoft IIS.
-- **Hybrid security work in progress:** Microsoft Entra ID, Defender for Identity, and Defender XDR.
+- **Applications and data:** PostgreSQL and Microsoft IIS.
+- **Hybrid work:** Microsoft Entra ID, Defender for Identity and Defender XDR.
 
-## Methodology
+## How the lab is documented
 
-Each capability is configured, tested, and documented. Published evidence distinguishes implemented behavior from known design boundaries and validation gaps.
+Each chapter includes an architecture overview, evidence from the running environment and reports where they add useful context. The documentation distinguishes completed tests from areas that have not yet been validated.
 
-## Safety and Data Handling
+## Lab safety
 
-This is a controlled lab. Do not commit production credentials, tokens, private keys, or sensitive tenant data. Security testing and any malware analysis must remain within isolated, controlled environments.
+This is a controlled environment. Production credentials, tokens, private keys and sensitive tenant data do not belong in the repository. Security testing and malware analysis must remain inside isolated lab systems.
 
-**Status:** Active development.
+**Project status:** active development.
