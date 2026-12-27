@@ -65,7 +65,7 @@ Splunk Web is the management interface, not an ingestion endpoint. HEC, the Univ
 
 ## Zeek lifecycle and operational validation
 
-MN-ZEEK01 runs Zeek 9.0.2 in standalone mode on ens33. ZeekControl manages the process, which runs as root. No separate Zeek systemd unit was present.
+MN-ZEEK01 runs Zeek 9.0.2 in standalone mode on `ens33`. ZeekControl manages the process, which runs as root. No separate Zeek systemd unit was present.
 
 The active root crontab runs the ZeekControl recovery check every minute:
 
@@ -73,13 +73,13 @@ The active root crontab runs the ZeekControl recovery check every minute:
 * * * * * /opt/zeek/bin/zeekctl cron >> /var/log/zeekctl-cron.log 2>&1
 ~~~
 
-The Ubuntu cron service is active. ZeekControl cron checks for unexpectedly terminated nodes and restarts them; output is written to /var/log/zeekctl-cron.log. Automatic recovery has been configured, but a clean reboot/recovery test has not yet been recorded.
+The Ubuntu cron service is active. A controlled process-termination test was recorded on 27 December 2026: after Zeek was terminated, `zeekctl status` returned to running following the scheduled cron execution. This verifies recovery from that controlled process termination. A clean VM reboot/recovery test has not yet been recorded. Output is written to `/var/log/zeekctl-cron.log`.
 
-The Universal Forwarder input monitors /opt/zeek/logs/current/*.log with symlink following enabled, maps the events to zeek:tsv in index zeek, and forwards to 10.10.10.20:9997. The splunkfwd account belongs to the zeek group and was verified to read active Zeek log files.
+The Universal Forwarder input monitors `/opt/zeek/logs/current/*.log` with symlink following enabled, maps the events to `zeek:tsv` in index `zeek`, and forwards to `10.10.10.20:9997`. The `splunkfwd` account belongs to the `zeek` group and was verified to read active Zeek log files.
 
-**27 December 2026 validation:** a DNS capture on ens33 observed selected flows from MN-CLIENT01 and MN-FS01 to MN-DC01:53 (413 packets captured; zero tcpdump kernel drops). Zeek generated dns.log, and Splunk returned 373 events for that source in a 30-minute search window, latest at 2026-12-27 07:22:11 (Splunk display time). This validates the DNS collection path, not complete east-west visibility.
+**27 December 2026 validation:** a DNS capture on `ens33` observed selected flows from MN-CLIENT01 and MN-FS01 to MN-DC01:53 (413 packets captured; zero tcpdump kernel drops). Zeek generated `dns.log`, and Splunk returned 373 events for that source in a 30-minute search window, latest at 2026-12-27 07:22:11 (Splunk display time). This validates the DNS collection path, not complete east-west visibility.
 
-Some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 received resets during the capture; UDP DNS succeeded. TCP DNS behavior remains to be checked. ZeekControl crash-report email delivery is unavailable because Postfix configuration (/etc/postfix/main.cf) is absent; this is a notification limitation, not an ingestion failure.
+Some TCP/53 connection attempts from MN-ZEEK01 to MN-DC01 received resets during the capture; UDP DNS succeeded. TCP DNS behavior remains to be checked. ZeekControl crash-report email delivery is unavailable because Postfix configuration (`/etc/postfix/main.cf`) is absent; this is a notification limitation, not an ingestion failure.
 
 ## SOC monitoring
 
@@ -98,8 +98,10 @@ The interactive dashboard requires `MN-FS01` to be running and Splunk to be reac
 
 - Splunk is deployed as a **single-instance lab platform**; this is not a distributed indexer cluster or a high-availability deployment.
 - pfSense system-log ingestion is validated. The currently published evidence does not establish complete parsing and searchability of firewall filter `PASS` / `BLOCK` records.
-- Suricata EVE ingestion and alert telemetry are demonstrated by the published screenshot. Separate IPS prevention evidence is not part of the current Chapter 02 evidence set.
-- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December capture confirms selected DNS visibility on ens33, but does not establish full east-west traffic visibility.
+- Suricata EVE ingestion and alert telemetry are demonstrated. Supplementary captures 101–105 document a specific custom DROP-rule test and related alert, host-block view, endpoint connectivity test, and Splunk event search. They do not establish broad IPS prevention coverage.
+- The Suricata Blocked Hosts page in evidence 103 states that it lists blocked IPs from Legacy Mode interfaces; Inline IPS dropped IPs are highlighted on the Alerts tab. The host-list screenshot therefore cannot independently establish that an Inline IPS alert caused that host-list entry.
+- Evidence 104 shows a failed TCP connectivity test, but does not include packet-level correlation proving that Suricata caused the failure. Evidence 105 shows `action.value=blocked`, but its `source.ip` grouping also contains non-IP values; that extraction needs validation before the result is treated as an authoritative blocked-IP report.
+- VMware `VMnet2` does not automatically mirror every east-west unicast flow to `MN-ZEEK01`. The 27 December capture confirms selected DNS visibility on `ens33`, but does not establish full east-west traffic visibility.
 - Zeek is installed only on `MN-ZEEK01`; pfSense hosts the firewall, Suricata, and syslog-ng roles.
 
 ## Repository reproducibility boundary
