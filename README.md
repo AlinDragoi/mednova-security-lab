@@ -8,10 +8,9 @@ A hands-on enterprise cybersecurity environment built incrementally and validate
 |---|---|---|
 | 01 | Identity & Endpoint Security | Completed |
 | 02 | On-Premises Enterprise Operations | Completed |
-| 03 | Hybrid Cloud Security Ecosystem | Planned |
-| 04 | Advanced Automation & AI Security | Planned |
-| 05 | Enterprise Technology Integration | Planned |
-| 06 | Enterprise Adversarial Testing & Resilience | Planned |
+| 03 | Hybrid Cloud Security Ecosystem | In Progress |
+
+The project roadmap remains open and will evolve as implementation priorities are refined.
 
 ## Implemented Environment
 
@@ -21,26 +20,26 @@ A hands-on enterprise cybersecurity environment built incrementally and validate
 - [Chapter 01 documentation](./01-AD-Endpoint-Security/)
 
 ### Chapter 02 — On-Premises Enterprise Operations
-- Windows Server 2025 domain controller and file server; Windows 11 domain endpoint.
-- Splunk Enterprise centralized ingestion from Windows, Sysmon, file auditing, pfSense, Suricata, Zeek, PostgreSQL, and IIS.
-- pfSense CE gateway, Suricata IDS, Zeek network monitoring, and PostgreSQL auditing.
+- Five-VM on-premises environment using VMware Workstation and VMware VMnet2.
+- Splunk Enterprise centralized ingestion from Windows, Sysmon, File Server auditing, pfSense, Suricata, Zeek, PostgreSQL, and IIS.
+- pfSense CE gateway, Suricata IDS/IPS, dedicated Ubuntu-based Zeek sensor, and PostgreSQL auditing.
 - [Chapter 02 documentation](./02-On-Premises-Enterprise-Operations/)
 
-## Technology Areas
+## Current Technology Scope
 
-- Identity: Active Directory, Group Policy; Microsoft Entra ID planned.
-- SIEM: Splunk Enterprise.
-- Endpoint telemetry: Windows Event Logs, Sysmon, Microsoft Defender.
-- Network security: pfSense, Suricata, Zeek.
-- Data and web services: PostgreSQL, Microsoft IIS.
-- Automation: Logic Apps, Microsoft Graph API, SOAR, and AI-assisted workflows (planned).
+- **Identity:** Active Directory Domain Services, DNS, Group Policy; hybrid identity and Microsoft Entra security are part of Chapter 03.
+- **SIEM:** Splunk Enterprise.
+- **Endpoint telemetry:** Windows Event Logs, Sysmon, Microsoft Defender.
+- **Network security:** pfSense, Suricata, Zeek.
+- **Data and web services:** PostgreSQL, Microsoft IIS.
+- **Hybrid security work in progress:** Microsoft Entra ID, Defender for Identity, and Defender XDR.
 
 ## Methodology
 
-Each major capability is configured, tested, and documented. Future chapters extend the lab into hybrid identity, security automation, and controlled adversary emulation.
+Each capability is configured, tested, and documented. Published evidence distinguishes implemented behavior from known design boundaries and validation gaps.
 
 ## Safety and Data Handling
 
-This is a controlled lab. Do not commit production credentials, tokens, private keys, or sensitive tenant data. Malware detonation is reserved for a later chapter and must use an isolated environment.
+This is a controlled lab. Do not commit production credentials, tokens, private keys, or sensitive tenant data. Security testing and any malware analysis must remain within isolated, controlled environments.
 
 **Status:** Active development.
