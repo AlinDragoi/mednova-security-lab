@@ -1,6 +1,6 @@
 # Chapter 02 — Evidence
 
-The screenshots below were captured from the running MedNova lab. The first eight cover the main telemetry sources; the following five document a controlled Suricata Legacy Mode blocking test.
+The 12 screenshots below were captured from the running MedNova lab. The first eight cover the main telemetry sources; the following four document a controlled Suricata Legacy Mode blocking test.
 
 ## Telemetry
 
@@ -23,7 +23,6 @@ The screenshots below were captured from the running MedNova lab. The first eigh
 | 10 | [Suricata DROP alert](./10-Suricata-DROP-Alert.png) | Alert `MEDNOVA IPS TEST - HTTP URI`, SID `1:9900001`, source `10.10.10.100`, destination `100.20.100.155:80`, with the drop indicator. |
 | 11 | [Blocked host](./11-Suricata-Blocked-Host.png) | `10.10.10.100` listed in Blocked Hosts for the same test SID and timestamp as the alert. The page identifies this list as Legacy Mode blocking. |
 | 12 | [Endpoint connectivity test](./12-Endpoint-Connectivity-Test.png) | `Test-NetConnection` to `100.20.100.155:80` returns `TcpTestSucceeded: False`. This is a TCP connectivity check, not an HTTP URI request. |
-| 13 | [Splunk blocked events](./13-Splunk-Blocked-Events.png) | Splunk results include events with `action.value=blocked`. The `source.ip` grouping also contains non-IP values, so this screenshot is evidence of blocked-action telemetry rather than a clean per-IP report. |
 
 Together, these captures document the specific Legacy Mode test performed in the lab. They should not be read as a claim that every traffic type or network path is covered.
 
