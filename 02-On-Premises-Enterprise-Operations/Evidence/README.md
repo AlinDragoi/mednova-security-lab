@@ -19,11 +19,11 @@ The 13 screenshots below were captured from the running MedNova lab. The first e
 
 | # | Evidence | What it shows |
 |---:|---|---|
-| 101 | [Custom DROP rule](https://github.com/AlinDragoi/mednova-security-lab/blob/d6059f920fde5ad0c7d01475dd9a136950a24014/02-On-Premises-Enterprise-Operations/Evidence/101-Suricata-Custom-DROP-Rule.png) | The custom `drop http` rule for source `10.10.10.100` and destination port 80. The rule text is partly outside the captured view. |
-| 102 | [Suricata DROP alert](https://github.com/AlinDragoi/mednova-security-lab/blob/d6059f920fde5ad0c7d01475dd9a136950a24014/02-On-Premises-Enterprise-Operations/Evidence/102-Suricata-DROP-Alert.png) | Alert `MEDNOVA IPS TEST - HTTP URI`, SID `1:9900001`, source `10.10.10.100`, destination `100.20.100.155:80`, with the drop indicator. |
-| 103 | [Blocked host](https://github.com/AlinDragoi/mednova-security-lab/blob/d6059f920fde5ad0c7d01475dd9a136950a24014/02-On-Premises-Enterprise-Operations/Evidence/103-Suricata-Blocked-Host.png) | `10.10.10.100` listed in Blocked Hosts for the same test SID and timestamp as the alert. The page identifies this list as Legacy Mode blocking. |
-| 104 | [Endpoint connectivity test](https://github.com/AlinDragoi/mednova-security-lab/blob/d6059f920fde5ad0c7d01475dd9a136950a24014/02-On-Premises-Enterprise-Operations/Evidence/104-Endpoint-Connectivity-Test.png) | `Test-NetConnection` to `100.20.100.155:80` returns `TcpTestSucceeded: False`. This is a TCP connectivity check, not an HTTP URI 
-| 105 | [Splunk Firewall Block](https://github.com/AlinDragoi/mednova-security-lab/blob/main/02-On-Premises-Enterprise-Operations/Evidence/105-splunk-firewall-block-events.png) | Splunk evidence of blocking `10.10.10.100`' outbound traffic |
+| 101 | [Custom DROP rule](./101-Suricata-Custom-DROP-Rule.png) | The custom `drop http` rule for source `10.10.10.100` and destination port 80. The rule text is partly outside the captured view. |
+| 102 | [Suricata DROP alert](./102-Suricata-DROP-Alert.png) | Alert `MEDNOVA IPS TEST - HTTP URI`, SID `1:9900001`, source `10.10.10.100`, destination `100.20.100.155:80`, with the drop indicator. |
+| 103 | [Blocked host](./103-Suricata-Blocked-Host.png) | `10.10.10.100` listed in Blocked Hosts for the same test SID and timestamp as the alert. The page identifies this list as Legacy Mode blocking. |
+| 104 | [Endpoint connectivity test](./104-Endpoint-Connectivity-Test.png) | `Test-NetConnection` to `100.20.100.155:80` returns `TcpTestSucceeded: False`. This is a TCP connectivity check, not an HTTP URI request. |
+| 105 | [Splunk block events](./105-splunk-firewall-block-events.png) | Splunk search results for blocked events from `10.10.10.100`. |
 
 Together, these captures document the specific Legacy Mode test performed in the lab. They should not be read as a claim that every traffic type or network path is covered.
 
