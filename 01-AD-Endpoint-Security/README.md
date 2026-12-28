@@ -22,7 +22,7 @@ The workstation is located in `mednova.test/MedNova/Workstations/Desktops`.
 
 ## Validation
 
-The [GPMC report](./Reports/MedNova-GPO-Report.html) is the computer Resultant Set of Policy report for `MEDNOVA\\MN-CLIENT01`, generated on 10 December 2026. It records a successful policy refresh and shows `Default Domain Policy` and `GPO-Workstations-Baseline` as applied.
+The [GPMC report](./Reports/MedNova-GPO-Report.html) is the computer Resultant Set of Policy report for `MEDNOVA\MN-CLIENT01`, generated on 10 December 2026. It records a successful policy refresh and shows `Default Domain Policy` and `GPO-Workstations-Baseline` as applied.
 
 The GPMC report and firewall screenshot date from 10 December 2026, before the lab moved from its earlier `192.168.177.x` network to the current `VMnet2` network. Addresses such as `192.168.177.10` and `192.168.177.130` in those older artifacts are historical, not the current configuration. The current addressing is shown in the [Chapter 02 architecture](../02-On-Premises-Enterprise-Operations/Architecture/).
 
