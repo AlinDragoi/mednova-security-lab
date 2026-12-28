@@ -23,7 +23,7 @@ The 13 screenshots below were captured from the running MedNova lab. The first e
 | 102 | [Suricata DROP alert](./102-Suricata-DROP-Alert.png) | Alert `MEDNOVA IPS TEST - HTTP URI`, SID `1:9900001`, source `10.10.10.100`, destination `100.20.100.155:80`, with the drop indicator. |
 | 103 | [Blocked host](./103-Suricata-Blocked-Host.png) | `10.10.10.100` listed in Blocked Hosts for the same test SID and timestamp as the alert. The page identifies this list as Legacy Mode blocking. |
 | 104 | [Endpoint connectivity test](./104-Endpoint-Connectivity-Test.png) | `Test-NetConnection` to `100.20.100.155:80` returns `TcpTestSucceeded: False`. This is a TCP connectivity check, not an HTTP URI request. |
-| 105 | [Splunk block events](./105-splunk-firewall-block-events.png) | Splunk search results for blocked events from `10.10.10.100`. |
+| 105 | [pfSense block events](./105-splunk-firewall-block-events.png) | Parsed pfSense filter-log `block` events for traffic from `10.10.10.100`, viewed in Splunk. |
 
 Together, these captures document the specific Legacy Mode test performed in the lab. They should not be read as a claim that every traffic type or network path is covered.
 
