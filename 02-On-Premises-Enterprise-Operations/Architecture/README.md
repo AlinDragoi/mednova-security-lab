@@ -28,10 +28,10 @@ The lab collects eight categories across seven indexes. File Server auditing sha
 
 | Source | Collection path | Index |
 |---|---|---|
-| Windows Security and PowerShell | Universal Forwarder → TCP 9997 | `windows` |
+| Windows Security, PowerShell and Defender | Universal Forwarder → TCP 9997 | `windows` |
 | Sysmon | Universal Forwarder → TCP 9997 | `sysmon` |
 | File Server auditing | Local Splunk input on `MN-FS01` | `windows` |
-| pfSense system logs | UDP syslog → port 5514, restricted to `10.10.10.1` | `pfsense` |
+| pfSense system and firewall filter logs | UDP syslog → port 5514, restricted to `10.10.10.1` | `pfsense` |
 | Suricata EVE JSON | syslog-ng → Splunk HEC on TCP 8088 | `suricata` |
 | Zeek protocol and operational logs | Universal Forwarder → TCP 9997 | `zeek` |
 | PostgreSQL logs | Local file monitoring on `MN-FS01` | `postgresql` |
