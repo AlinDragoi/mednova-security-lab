@@ -23,9 +23,9 @@ Zeek runs only on `MN-ZEEK01`. pfSense provides the gateway and DHCP service; `M
 
 Splunk brings together **eight telemetry categories across seven indexes**:
 
-- Windows Security, PowerShell and Sysmon events.
+- Windows Security, PowerShell, Defender and Sysmon events.
 - File Server and SMB auditing.
-- pfSense system logs.
+- pfSense system and firewall filter logs.
 - Suricata EVE JSON events and alerts.
 - Zeek protocol logs.
 - PostgreSQL audit and activity logs.
@@ -35,7 +35,7 @@ The collection paths are not all the same: Windows and Zeek use the Universal Fo
 
 ## Suricata test
 
-The published controlled blocking demonstration is a **Legacy Mode** test. The evidence shows the custom DROP rule, the matching Suricata alert, the host listed as blocked and a failed TCP/80 connectivity check. The alert and host-block entry share the same SID and timestamp.
+The published controlled blocking demonstration is a **Legacy Mode** test. The evidence shows the custom DROP rule, the matching Suricata alert, the host listed as blocked and a failed TCP/80 connectivity check. The alert and host-block entry share the same SID and timestamp. The 404 response visible in the connectivity-test capture indicates that an HTTP request reached the nginx server; in Legacy Mode, the triggering request can reach the server before Suricata blocks subsequent traffic from that source host.
 
 This documents the specific test performed in the lab; it is not a claim that every traffic type or every network path is covered by IPS.
 
