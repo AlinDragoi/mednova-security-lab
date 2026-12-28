@@ -24,7 +24,7 @@ A five-VM environment built in VMware Workstation brings together Windows endpoi
 - **Network monitoring:** pfSense, Suricata and Zeek.
 - **SIEM:** Splunk Enterprise.
 - **Applications and data:** PostgreSQL and Microsoft IIS.
-- **Hybrid work:** Microsoft Entra ID, Defender for Identity and Defender XDR.
+- **Hybrid work (Chapter 03, in progress):** Microsoft Entra ID, Defender for Identity and Defender XDR.
 
 ## How the lab is documented
 
