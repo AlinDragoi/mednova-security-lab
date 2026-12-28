@@ -7,7 +7,7 @@ The 13 screenshots below were captured from the running MedNova lab. The first e
 | # | Evidence | What it shows |
 |---:|---|---|
 | 01 | [Windows Endpoint Telemetry](./01-Windows-Endpoint-Telemetry.png) | Windows Security, PowerShell and Defender events from MN-DC01 and MN-CLIENT01 |
-| 02 | [Sysmon Endpoint Telemetry](./02-Sysmon-Endpoint-Telemetry.png) | Sysmon activity from both Windows systems |
+| 02 | [Sysmon Endpoint Telemetry](./02-Sysmon-Endpoint-Telemetry.png) | Sysmon activity from MN-DC01 and MN-CLIENT01 |
 | 03 | [File Server Auditing](./03-File-Server-Auditing.png) | MN-FS01 file and share events: 4660, 4663, 5140 and 5145 |
 | 04 | [pfSense System Telemetry](./04-pfSense-System-Telemetry.png) | pfSense system messages received in the `pfsense` index |
 | 05 | [Suricata Telemetry](./05-Suricata-EVE-Telemetry.png) | EVE JSON event types and IDS alerts |
@@ -19,7 +19,7 @@ The 13 screenshots below were captured from the running MedNova lab. The first e
 
 | # | Evidence | What it shows |
 |---:|---|---|
-| 101 | [Custom DROP rule](https://github.com/AlinDragoi/mednova-security-lab/blob/cc68ae2bfa426ec6c3a72d2a92066c534dfd82c0/02-On-Premises-Enterprise-Operations/Evidence/101-custom-drop-rule.png) | The custom `drop http` rule for source `10.10.10.100`, destination port 80 and the test URI `/mednova-ips-test`. |
+| 101 | [Custom DROP rule](./101-custom-drop-rule.png) | The custom `drop http` rule (SID `9900001`) for source `10.10.10.100`, destination port 80 and URI prefix `/mednova-ips-test`. |
 | 102 | [Suricata DROP alert](./102-Suricata-DROP-Alert.png) | Alert `MEDNOVA IPS TEST - HTTP URI`, SID `1:9900001`, source `10.10.10.100`, destination `100.20.100.155:80`, with the drop indicator. |
 | 103 | [Blocked host](./103-Suricata-Blocked-Host.png) | `10.10.10.100` listed in Blocked Hosts for the same test SID and timestamp as the alert. The page identifies this list as Legacy Mode blocking. |
 | 104 | [Endpoint connectivity test](./104-Endpoint-Connectivity-Test.png) | `Test-NetConnection` to `100.20.100.155:80` returns `TcpTestSucceeded: False`. This is a TCP connectivity check, not an HTTP URI request. |
