@@ -53,7 +53,7 @@ The **MedNova SOC Operations Overview** dashboard has 13 panels covering event v
 
 ## Scope
 
-Splunk is a single-instance lab deployment, not a clustered or high-availability design. pfSense system-log ingestion is documented separately from firewall filter `PASS` / `BLOCK` parsing; the published evidence demonstrates system messages, not complete filter-log coverage.
+Splunk is a single-instance lab deployment, not a clustered or high-availability design. pfSense system messages are shown in evidence 04, and parsed filter-log `BLOCK` events for `10.10.10.100` in evidence 105. `PASS` parsing and complete filter-log coverage are not demonstrated.
 
 - [Chapter 02 overview](../README.md)
 - [Evidence and test results](../Evidence/)
